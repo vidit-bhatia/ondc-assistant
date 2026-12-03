@@ -585,7 +585,11 @@ const S=[
 const idx=id=>S.findIndex(x=>x.id==id);
 let cur=0;
 const scr=document.getElementById('scr'),tech=document.getElementById('tech'),nav=document.getElementById('nav');
-const speak=t=>{if(!st.voice)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='hi-IN';u.rate=.95;const v=speechSynthesis.getVoices().find(v=>/^hi/.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}};
+const vq=v=>(/natural|online/i.test(v.name)?8:0)+(/google/i.test(v.name)?6:0)+(/enhanced|premium/i.test(v.name)?4:0)+(/lekha|kiyara/i.test(v.name)?2:0);
+let HV=null;const pickHV=()=>{try{HV=speechSynthesis.getVoices().filter(v=>/^hi/i.test(v.lang)).sort((a,b)=>vq(b)-vq(a))[0]||null}catch(e){}};
+try{pickHV();speechSynthesis.addEventListener('voiceschanged',pickHV)}catch(e){}
+const spoken=t=>t.replace(/(\d),(?=\d)/g,'$1').replace(/FSSAI/g,'एफ़ एस एस ए आई').replace(/OTP/g,'ओ टी पी').replace(/UPI/g,'यू पी आई').replace(/PDF/g,'पी डी एफ़').replace(/ONDC/g,'ओ एन डी सी').replace(/CSC/g,'सी एस सी').replace(/SMS/g,'एस एम एस').replace(/WhatsApp/g,'व्हाट्सऐप').replace(/₹\s?([\d,]+)/g,'$1 रुपये').replace(/(\d{5}) (\d{5})/g,'$1$2').replace(/\d{5,}/g,m=>m.split('').join(' '));
+const speak=t=>{if(!st.voice)return;try{speechSynthesis.cancel();if(!HV)pickHV();if(!HV)return;spoken(t).replace(/([।?!,])\s*/g,'$1\n').split('\n').filter(x=>x.trim()).forEach(p=>{const u=new SpeechSynthesisUtterance(p);u.voice=HV;u.lang=HV.lang;u.rate=.92;u.pitch=1;speechSynthesis.speak(u)})}catch(e){}};
 function foot(sc){
  const f=sc.foot||'';const [k,a,l]=f.split(':');
  if(sc.mic&&!st.heard)return `<div style="flex:1">${st.listen?'<div class="wave">'+Array.from({length:14},(_,i)=>`<i style="height:${20+((i*37)%70)}%"></i>`).join('')+'</div>':''}<button class="mic ${st.listen?'live':''}" id="mic" aria-label="बोलिए">${svgI.mic}</button><div class="miclbl">${st.listen?'सुन रही हूँ…':'दबाकर बोलिए'}</div></div>`;
