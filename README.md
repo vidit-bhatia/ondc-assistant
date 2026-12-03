@@ -6,7 +6,7 @@ The site is static HTML with no build step.
 
 | Path | What it is |
 | --- | --- |
-| `/` (`public/index.html`) | The phone version: full screen, works offline once loaded, fonts embedded. Share this link with reviewers. |
+| `/` (`public/index.html`) | The app: full screen on a phone or tablet, shown inside a phone frame on a laptop or desktop. Works offline once loaded, fonts embedded. Share this link with reviewers. |
 | `/walkthrough` (`public/walkthrough.html`) | The desktop walkthrough. A phone frame sits beside developer notes. For each step the notes list the DigiCatalog API used, whether the step is Reuse, Extend or New, and the requirement IDs. |
 
 ## Flows

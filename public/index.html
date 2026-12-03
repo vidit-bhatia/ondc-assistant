@@ -274,6 +274,17 @@ header,aside{display:none}
 .navb{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--paper);display:grid;place-items:center;flex:none;color:var(--ink);cursor:pointer;padding:0}
 .intro{background:var(--bluel);border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.45;color:var(--ink);margin-bottom:12px;font-family:Poppins,sans-serif}
 @media(min-width:560px){body{background:var(--bg)}.phone{box-shadow:0 0 0 1px var(--line)}}
+/* Laptop and desktop: show the app inside a phone frame. Phones and tablets keep the full-screen app. */
+@media(min-width:600px) and (hover:hover) and (pointer:fine){
+html,body{height:auto;min-height:100%;background:var(--bg)}
+body{display:grid;place-items:center;padding:24px}
+.phone{position:relative;width:392px;max-width:392px;background:#1a1d23;border-radius:50px;padding:12px;box-shadow:0 0 0 2px #2c3039,0 30px 60px -20px rgba(16,42,84,.5)}
+.phone::before{content:"";position:absolute;top:22px;left:50%;width:90px;height:24px;margin-left:-45px;border-radius:12px;background:#1a1d23;z-index:2}
+.screen,.screen[id]{border-radius:38px;height:min(820px,calc(100dvh - 48px))}
+.status{display:flex;padding-top:14px;padding-bottom:6px}
+.appbar{padding-top:8px}
+.foot{padding-bottom:18px}
+}
 </style>
 </head><body>
 <div class="wrap">
