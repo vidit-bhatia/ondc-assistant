@@ -285,6 +285,60 @@ body{display:grid;place-items:center;padding:24px}
 .appbar{padding-top:8px}
 .foot{padding-bottom:18px}
 }
+.hl{font-weight:600;font-size:14.5px;line-height:1.4;margin-bottom:6px}
+.hero{display:flex;align-items:center;gap:12px;width:100%;border:0;border-radius:16px;background:var(--blue);color:#fff;padding:16px;cursor:pointer;text-align:left;font-family:inherit;margin-bottom:10px}
+.hero b{display:block;font-size:19px;line-height:1.25}
+.hero small{display:block;font-size:13.5px;opacity:.9;margin-top:2px}
+.hero .ic{background:#fff;border-radius:12px;padding:4px;flex:none}
+.watch{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;border-radius:12px;border:1.5px solid var(--blue);background:var(--paper);color:var(--blue);font:600 15px/1.2 Poppins,sans-serif;cursor:pointer;margin-bottom:12px;padding:0 14px}
+.more{margin-bottom:12px}
+.more summary{cursor:pointer;font-weight:600;color:var(--blue);padding:8px 2px;font-family:Poppins,sans-serif;font-size:14.5px}
+.more .choices{margin-top:6px}
+.cap{display:none}
+body.playing .cap{display:flex;position:fixed;left:0;right:0;top:0;z-index:50;gap:8px;align-items:center;padding:max(8px,env(safe-area-inset-top)) 10px 8px 14px;background:rgba(16,42,84,.95);color:#fff;font:500 14px/1.4 Poppins,sans-serif}
+.cap span{flex:1}
+.cap button{flex:none;border:1px solid rgba(255,255,255,.5);background:none;color:inherit;border-radius:8px;padding:6px 10px;font:600 13px Poppins,sans-serif;cursor:pointer}
+.pitch{display:none}
+.rv h4{margin:0 0 8px;font-size:17px;color:var(--ink);font-family:Poppins,sans-serif}
+.rvh,.rvr{display:grid;grid-template-columns:minmax(0,1fr) 14px minmax(0,1fr);gap:6px;align-items:center}
+.rvh{font:600 11px Poppins,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-bottom:6px}
+.rvr{margin-bottom:8px}
+.rvr .said{background:var(--blue);color:#fff;border-radius:10px;padding:7px 9px;font-size:13.5px;line-height:1.35}
+.rvr .rec{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:7px 9px;font:12.5px/1.35 Poppins,sans-serif;color:var(--ink)}
+.rvr .rec b{display:block;font-size:10.5px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+.rvr i{color:var(--muted);font-style:normal;text-align:center}
+.rvt{font:600 13px Poppins,sans-serif;color:var(--ink);margin:14px 0 6px}
+.buy{display:grid;grid-template-columns:88px minmax(0,1fr);gap:10px;align-items:center;font-family:Poppins,sans-serif}
+.buy .img{height:88px;border-radius:8px;overflow:hidden}
+.buy b{display:block;color:var(--ink);font-size:14px;line-height:1.3}
+.buy small{display:block;color:var(--muted);font-size:12px}
+.buy .pr{display:flex;align-items:center;justify-content:space-between;margin-top:6px;font-weight:700;color:var(--ink)}
+.buy .pr span{background:var(--teal);color:#fff;border-radius:8px;padding:3px 12px;font-size:12.5px}
+@media(min-width:900px) and (min-height:560px) and (hover:hover) and (pointer:fine){
+.grid{display:flex;align-items:center;justify-content:center;gap:56px}
+.pitch{display:block;flex:0 1 470px;min-width:260px;color:var(--ink);font-family:Poppins,sans-serif}
+.pitch .eb{margin:0 0 10px;color:var(--blue);font-weight:600;font-size:14px;letter-spacing:.02em}
+.pitch h1{font-size:clamp(26px,2.6vw,36px);line-height:1.18;letter-spacing:-.015em;margin:0 0 22px;font-weight:700}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.ba div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:14px;line-height:1.45;color:var(--body)}
+.ba div+div{border-color:var(--blue);box-shadow:inset 3px 0 0 var(--blue)}
+.ba b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:4px}
+.stk{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-bottom:22px;font-size:13px;color:var(--muted)}
+.stk span{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:5px 8px;color:var(--ink);font-weight:600;font-size:13.5px;line-height:1.2}
+.stk small{display:block;font-weight:400;color:var(--muted);font-size:11.5px}
+.pitch .watch{width:auto;display:inline-flex;background:var(--blue);color:#fff;border:0;padding:0 20px;min-height:50px;font-size:16px}
+.qrb{display:flex;align-items:center;gap:14px;margin-top:22px}
+.qrb svg{border-radius:8px;border:1px solid var(--line);flex:none}
+.qrb p{margin:0;font-size:14px;font-weight:600;max-width:16ch}
+.pitch .fine{margin-top:18px;font-size:12px;color:var(--muted)}
+.pitch .fine a{color:var(--blue)}
+.hl{display:none}
+.stage{flex:none}
+.cap,body.playing .cap{display:flex;visibility:hidden;position:static;width:392px;min-height:64px;margin-top:12px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:8px 8px 8px 14px}
+body.playing .cap{visibility:visible}
+.cap button{border-color:var(--line);color:var(--blue)}
+.screen,.screen[id]{height:min(800px,calc(100dvh - 124px))}
+}
 </style>
 </head><body>
 <div class="wrap">
@@ -293,7 +347,19 @@ body{display:grid;place-items:center;padding:24px}
 <p>Four flows, all by voice in Hindi: a first-time farmer who catalogues turmeric powder and gets a label printed, a fruit vendor who takes the day's stock and prices online every morning, a returning seller adding a second product, and a product fixed after review. The microphone is simulated: tap it and the sample answer appears. Hindi speech plays if your browser has a Hindi voice. Names, numbers and prices are sample data.</p>
 </header>
 <div class="grid">
+<section class="pitch" aria-label="Summary">
+<p class="eb">Kisan Catalog · किसान कैटलॉग</p>
+<h1>A farmer who can't fill forms lists her turmeric on ONDC in minutes, by speaking Hindi.</h1>
+<div class="ba"><div><b>Today</b>Long English forms, a photographer and an agent.</div><div><b>With this</b>She speaks Hindi and gets a photo, a listing and a printed label.</div></div>
+<div class="stk"><span>Bhashini<small>voice</small></span>→<span>DigiCatalog<small>catalogue</small></span>→<span>ONDC<small>every buyer app</small></span>→<span>UPI<small>payment</small></span></div>
+<button class="watch" data-play="1">▶ Watch Sunita's story (90 sec)</button>
+<div class="qrb" id="qrb" hidden><div id="qr"></div><p>Scan to try it on your phone</p></div>
+<p class="fine">Prototype. Names, numbers and prices are sample data. <a href="/walkthrough">Engineering walkthrough</a></p>
+</section>
+<div class="stage">
 <div class="phone"><div class="screen" id="scr"></div></div>
+<div class="cap" id="cap" aria-live="polite"><span id="capt"></span><button id="cpz">Pause</button><button id="cst">Stop</button></div>
+</div>
 <aside>
 <div class="panel" id="tech"></div>
 <div class="panel"><h2>Jump to a step</h2><div class="nav" id="nav"></div>
@@ -337,7 +403,7 @@ const inr=n=>'₹'+n.toLocaleString('en-IN',{maximumFractionDigits:2});
 
 const S=[
 {id:'home',j:'Choose a flow',t:'फ़्लो चुनें',say:'किसका काम देखना है? एक चुनिए।',
- body:()=>`<div class="intro"><b>Prototype.</b> Pick a seller to follow. Tap the mic to simulate speaking; the sample answer appears. Turn on sound to hear the assistant in Hindi.</div><div class="choices one">${[['lang','सुनीता, हल्दी पाउडर','पहली बार: शुरू करना, सूची बनाना, लेबल और छपाई','haldi'],['f_cart','रमेश, फल का ठेला','रोज़ का ताज़ा माल और दाम ऑनलाइन','store'],['c_add','सुनीता, दूसरा उत्पाद','आम का अचार, सिर्फ़ नए सवाल','pkgplus'],['d_fix','सुनीता, उत्पाद में सुधार','जाँच में निकली गलती, आवाज़ से ठीक','pkgcheck']].map(([g,a,b,k])=>`<button class="ch" data-go="${g=='d_fix'?'d_alert':g}" style="flex-direction:row;align-items:center;gap:12px">${fic(k,40)}<span>${a}<small style="display:block">${b}</small></span></button>`).join('')}</div>`,
+ body:()=>`<div class="intro"><div class="hl">A farmer who can't fill forms lists her turmeric on ONDC in minutes, by speaking Hindi.</div>Prototype. Tap the mic to simulate speaking; the sample answer appears. Turn on sound to hear the assistant in Hindi.</div><button class="hero" data-go="lang"><span class="ic">${fic('haldi',40)}</span><span><b>सुनीता, हल्दी पाउडर</b><small>Sunita, turmeric powder · पहली बार: सूची, लेबल और छपाई</small></span></button><button class="watch" data-play="1">▶ Watch Sunita's story (90 sec)</button><details class="more"><summary>See more journeys</summary><div class="choices one">${[['f_cart','रमेश, फल का ठेला','रोज़ का ताज़ा माल और दाम ऑनलाइन','store'],['c_add','सुनीता, दूसरा उत्पाद','आम का अचार, सिर्फ़ नए सवाल','pkgplus'],['d_fix','सुनीता, उत्पाद में सुधार','जाँच में निकली गलती, आवाज़ से ठीक','pkgcheck']].map(([g,a,b,k])=>`<button class="ch" data-go="${g=='d_fix'?'d_alert':g}" style="flex-direction:row;align-items:center;gap:12px">${fic(k,40)}<span>${a}<small style="display:block">${b}</small></span></button>`).join('')}</div></details><p class="note">Names, numbers and prices are sample data.</p>`,
  tech:{h:'Four flows, one assistant',tags:['New'],req:'J1 to J4, J6 to J8',p:'Pick a seller to follow. F1 is a first-time farmer with a packaged product. F2 is a fruit vendor whose stock and prices change every day. F3 is a returning seller adding a product. F4 is a product the reviewer sent back.',api:'—'}},
 {id:'lang',j:'F1 Sunita: J1 Onboarding',t:'भाषा चुनें',say:'नमस्ते! अपनी भाषा चुनिए।',
  body:()=>`<div class="choices">${['हिन्दी','मराठी','తెలుగు','தமிழ்','বাংলা','English'].map((l,i)=>`<button class="ch ${i==0?'on':''}" data-go="otp">${l}<small>${['Hindi','Marathi','Telugu','Tamil','Bengali','English'][i]}</small></button>`).join('')}</div><p class="note">फ़ोन की भाषा से हिन्दी पहले से चुनी गई है।</p>`,
@@ -425,12 +491,24 @@ const S=[
  tech:{h:'Label from the catalogue record',tags:['Reuse','New','Extend'],req:'PK-3, PK-4, PK-5, PK-8',p:'Mandatory text sits in fixed template zones and comes from the DigiCatalog record. MRP, batch, packing and best-before dates are per print run. The QR resolves to the product\'s public page. Print is blocked until the checklist passes. Nutrition values are approximate sample figures.',api:'distribution: GET /catalog/IND-0004821-01/qr.png\nlabels: POST /labels {pin, template, batch, mrp} -> PDF\ncompliance: POST /labels/{id}/check'}},
 {id:'print',j:'F1 Sunita: J4 Print',t:'छपाई',say:'कितने पैकेट छपवाने हैं? पास की प्रेस तीन दिन में भेज देगी।',
  body:()=>{const u=PK[st.pack].u,tot=Math.round(u*st.qty)+60;return `<div class="choices">${QT.map(q=>`<button class="ch ${st.qty==q?'on':''}" data-set="qty" data-v="${q}">${q} पैकेट<small>${inr(Math.round(u*q))}</small></button>`).join('')}<button class="ch" data-go="selfprint">खुद छपवाएँ<small>मुफ़्त PDF</small></button></div><div class="card"><h4>सतारा प्रिंट हाउस, 12 कि.मी. (नमूना)</h4><div class="kv"><span>पैकेट + लेबल</span><b>${inr(Math.round(u*st.qty))}</b><span>डिलीवरी</span><b>₹60</b><span>कुल</span><b>${inr(tot)}</b><span>पहुँचेगा</span><b>3 दिन में</b></div></div>`},
- foot:'pay:done',
+ foot:'pay:reveal',
  tech:{h:'Order print, pay by UPI',tags:['New'],req:'PK-6, PK-7',p:'Partners get a print-ready PDF (CMYK, bleed, crop marks). Pooling several sellers\' labels into one order for a lower unit cost is a later phase.',api:'print: POST /quotes, POST /orders, UPI collect'}},
 {id:'selfprint',j:'F1 Sunita: J4 Print',t:'खुद छपवाएँ',say:'PDF आपके फ़ोन में और WhatsApp पर भेज दिया है। किसी भी प्रिंट की दुकान या CSC पर छपवा सकती हैं।',
  body:()=>`<div class="card"><h4>भेजी गई फ़ाइलें</h4><div class="kv"><span>लेबल PDF</span><b>A4, 12 लेबल प्रति पेज</b><span>शेयर फोटो</span><b>WhatsApp के लिए</b></div></div>`,
- foot:'next:done:आगे',
+ foot:'next:reveal:आगे',
  tech:{h:'Free self-print path',tags:['New'],req:'PK-6',p:'Keeps cost near zero for very small batches. The PDF still carries the batch and dates for this run.',api:'labels: GET /labels/{id}.pdf'}},
+{id:'reveal',j:'F1 Sunita: J4 Print',t:'क्या हुआ',say:'देखिए, आपकी बातों से पूरी सूची बन गई। खरीदार को ऐसी दिखेगी, और आपके पैकेट का लेबल भी तैयार है।',
+ body:()=>{const w=st.weight.replace(' ग्राम',' g').replace(' किलो',' kg');const row=(a,k,v)=>`<div class="rvr"><div class="said">${a}</div><i>→</i><div class="rec"><b>${k}</b>${v}</div></div>`;
+ return `<div class="rv"><h4>What just happened</h4><div class="rvh"><span>She said</span><span></span><span>DigiCatalog record</span></div>`
+ +row('हल्दी पाउडर, आधा किलो के पैकेट','Category · Net weight','Spices &amp; masala · '+w)
+ +row('सिर्फ़ हल्दी, कुछ नहीं मिलाया','Ingredients','Turmeric (100%)')
+ +row('सुनीता देवी, वडगाँव, ज़िला सतारा','Manufacturer','Sunita Devi, Wadgaon, Satara')
+ +row('3 फोटो','Title · Brand',`${B().e} Turmeric Powder, ${w}`)
+ +`<div class="rec" style="margin:2px 0 0;font:12.5px/1.5 Poppins,sans-serif;color:var(--ink);background:var(--surface);border-radius:10px;padding:8px 10px"><b style="display:block;color:var(--muted);font-size:10.5px;text-transform:uppercase;letter-spacing:.03em">Also filled in</b>FSSAI 21526012000123 · Price ${inr(st.price)} · Stock ${st.stock} packets</div>`
+ +`<div class="rvt">How a buyer sees it, on any ONDC buyer app</div><div class="card buy"><div class="img">${turmeric()}</div><div><b>${B().e} Turmeric Powder, ${w}</b><small>Sun-dried, from Satara · Sunita Devi</small><div class="pr">${inr(st.price)}<span>Add</span></div></div></div>`
+ +`<div class="rvt">And the label for her packet</div>${S[idx('label')].body().split('<div class="card">')[0]}</div>`},
+ foot:'next:done:आगे',
+ tech:{h:'What just happened',tags:['New'],req:'—',p:'Summary screen for the demo: the seller\'s spoken answers, the catalogue record built from them, the product card a buyer app shows, and the printed label.',api:'—'}},
 {id:'done',j:'F1 Sunita: J4 Print',t:'हो गया',say:'बधाई हो सुनीता जी! आपकी हल्दी ऑनलाइन है और पैकेट छप रहे हैं। जब पहुँचेंगे, मैं आपको बताऊँगी।',
  body:()=>`<ul class="tl">${['हल्दी ONDC पर ऑनलाइन','छपाई का ऑर्डर हुआ','छप गया','भेज दिया','पहुँच गया'].map((x,i)=>`<li class="${i<2?'ok':''}"><i></i>${x}</li>`).join('')}</ul><div style="display:flex;justify-content:center">${pouch(B())}</div>`,
  foot:'next:home:दूसरा फ़्लो चुनें',
@@ -528,9 +606,57 @@ function render(){
  let g='',last='';S.forEach((x,i)=>{if(x.j!=last){g+=`<h3>${x.j}</h3>`;last=x.j}g+=`<button data-jump="${i}" class="${i==cur?'cur':''}">${i+1}. ${x.tech.h}</button>`});nav.innerHTML=g;
  const bd=document.getElementById('bd');if(bd&&st.heard)bd.scrollTop=bd.scrollHeight;
 }
+
+const CAP={lang:'Sunita opens the app. Hindi is already picked from her phone.',
+otp:'She says her mobile number. The app reads it back before sending an OTP.',
+otp_sent:'The OTP fills in by itself. No password, no email.',
+consent:'One plain sentence, then she starts.',
+sell:'She says what she sells, in her own words.',
+category:'The assistant finds the catalogue category and shows a picture to confirm.',
+photo:'It coaches her through three photos of the packet.',
+extract:'AI reads the photos first, so she is not asked what they already show.',
+weight:'Simple questions become picture choices.',
+ingredients:'She answers by voice; it becomes a structured field.',
+shelf:'Shelf life, needed for the label.',
+fssai:'The food licence rule, explained by voice.',
+maker:'Who made it and where, asked only when needed.',
+story:'Her story, in her words, with health claims kept out.',
+price:'Price and stock.',
+brand:'She gets her own brand, with a logo.',
+review:'Everything is read back to her before she submits.',
+status:'DigiCatalog validates it, checks for duplicates and gives it an ID.',
+pack:'Now packaging: she picks a format and sees the cost per packet.',
+label:'A compliant label is built from the catalogue record.',
+print:'A nearby press prints it. She pays by UPI.',
+reveal:'What just happened: her words became a catalogue entry any ONDC buyer app can show.',
+done:'Her turmeric is live on ONDC, and her packets are being printed.'};
+const ORDER=Object.keys(CAP),LONG={extract:4500,review:4500,status:3500,label:5500,reveal:4000,done:4500};
+let PL=null;
+const capt=document.getElementById('capt'),cpz=document.getElementById('cpz');
+const wait=ms=>new Promise(r=>{let left=ms;const t=()=>{if(!PL)return r(false);if(!PL.paused)left-=100;if(left<=0)return r(true);setTimeout(t,100)};setTimeout(t,100)});
+const tap=q=>{const b=scr.querySelector(q);if(b)b.click()};
+function stopPlay(){PL=null;document.body.classList.remove('playing')}
+async function play(){
+ stopPlay();const me=PL={paused:false};cpz.textContent='Pause';document.body.classList.add('playing');
+ for(const id of ORDER){
+  if(PL!==me)return;
+  if(S[cur].id!=id)go(id);
+  capt.textContent=CAP[id];
+  if(S[cur].mic){if(!await wait(1200))return;tap('#mic');if(!await wait(2800))return}
+  if(id=='photo')for(let k=0;k<3;k++){if(!await wait(600))return;tap('#shut')}
+  if(id=='reveal')for(const k of [0,1]){if(!await wait(3500))return;const el=scr.querySelectorAll('.rvt')[k];if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}
+  if(!await wait(LONG[id]||2200))return;
+  if(id!='done')tap('.foot .btn.yes');
+ }
+ if(PL===me)stopPlay();
+}
 const HIST=[];function go(id,redo,bk){const i=idx(id);if(i<0)return;if(!bk&&i!==cur)HIST.push(cur);if(id=='home')HIST.length=0;cur=i;st.heard=false;st.listen=false;if(id=='photo'&&!redo)st.shots=0;if(id=='f_morning')st.fruits.kela.q=10;render();speak(S[cur].say)}
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.play){play();return}
+ if(b.id=='cpz'){if(PL){PL.paused=!PL.paused;b.textContent=PL.paused?'Resume':'Pause';try{PL.paused?speechSynthesis.pause():speechSynthesis.resume()}catch(x){}}return}
+ if(b.id=='cst'){stopPlay();try{speechSynthesis.cancel()}catch(x){}return}
+ if(PL&&e.isTrusted&&scr.contains(b)&&b.id!='vt')stopPlay();
  if(b.id=='vt'){st.voice=!st.voice;try{if(!st.voice)speechSynthesis.cancel()}catch(x){}render();return}
  if(b.id=='rp'){const v=st.voice;st.voice=true;speak(S[cur].say);st.voice=v;return}
  if(b.id=='mic'){if(st.listen)return;st.listen=true;render();setTimeout(()=>{st.listen=false;st.heard=true;render();if(S[cur].after)speak('मैंने यह सुना। देख लीजिए।')},1300);return}
@@ -543,6 +669,33 @@ document.addEventListener('click',e=>{
  if(b.id=='hm'){go('home');return}
  if(b.dataset.go){go(b.dataset.go,b.dataset.redo);return}
 });
+const QRM=(()=>{const ECW=[0,10,16,26,18,24,16,18,22,22],NB=[0,1,1,1,2,2,4,4,4,5];
+const mul=(x,y)=>{let z=0;for(let i=7;i>=0;i--){z=(z<<1)^((z>>>7)*0x11D);z^=((y>>>i)&1)*x}return z};
+const rs=(data,deg)=>{const d=Array(deg).fill(0);d[deg-1]=1;let r=1;for(let i=0;i<deg;i++){for(let j=0;j<deg;j++){d[j]=mul(d[j],r);if(j+1<deg)d[j]^=d[j+1]}r=mul(r,2)}const o=Array(deg).fill(0);for(const b of data){const f=b^o.shift();o.push(0);d.forEach((c,i)=>o[i]^=mul(c,f))}return o};
+const raw=v=>{let r=(16*v+128)*v+64;if(v>=2){const n=Math.floor(v/7)+2;r-=(25*n-10)*n-55;if(v>=7)r-=36}return r};
+return text=>{const bytes=[...new TextEncoder().encode(text)];let v=1;while(v<10&&Math.floor(raw(v)/8)-ECW[v]*NB[v]<bytes.length+2)v++;if(v>9)return null;
+const cap=Math.floor(raw(v)/8)-ECW[v]*NB[v],bits=[];const put=(val,n)=>{for(let i=n-1;i>=0;i--)bits.push((val>>>i)&1)};
+put(4,4);put(bytes.length,8);bytes.forEach(b=>put(b,8));put(0,Math.min(4,cap*8-bits.length));while(bits.length%8)bits.push(0);
+const data=[];for(let i=0;i<bits.length;i+=8)data.push(parseInt(bits.slice(i,i+8).join(''),2));for(let p=0xEC;data.length<cap;p^=0xEC^0x11)data.push(p);
+const nb=NB[v],ec=ECW[v],tot=Math.floor(raw(v)/8),ns=nb-tot%nb,sl=Math.floor(tot/nb),blocks=[];
+for(let i=0,k=0;i<nb;i++){const dat=data.slice(k,k+=sl-ec+(i<ns?0:1));const e=rs(dat,ec);if(i<ns)dat.push(0);blocks.push(dat.concat(e))}
+const cw=[];for(let i=0;i<blocks[0].length;i++)blocks.forEach((b,j)=>{if(i!=sl-ec||j>=ns)cw.push(b[i])});
+const n=4*v+17,M=[...Array(n)].map(()=>Array(n).fill(0)),F=[...Array(n)].map(()=>Array(n).fill(0));
+const set=(x,y,d)=>{if(x>=0&&y>=0&&x<n&&y<n){M[y][x]=d?1:0;F[y][x]=1}};
+for(let i=0;i<n;i++){set(6,i,i%2==0);set(i,6,i%2==0)}
+[[3,3],[n-4,3],[3,n-4]].forEach(([x,y])=>{for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){const d=Math.max(Math.abs(dx),Math.abs(dy));set(x+dx,y+dy,d!=2&&d!=4)}});
+if(v>1){const na=Math.floor(v/7)+2,step=Math.ceil((v*4+4)/(na*2-2))*2,ap=[6];for(let p=n-7;ap.length<na;p-=step)ap.splice(1,0,p);
+ap.forEach((ax,i)=>ap.forEach((ay,j)=>{if((i==0&&j==0)||(i==0&&j==na-1)||(i==na-1&&j==0))return;for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)set(ax+dx,ay+dy,Math.max(Math.abs(dx),Math.abs(dy))!=1)}))}
+const fmt=mask=>{let r=mask;for(let i=0;i<10;i++)r=(r<<1)^((r>>>9)*0x537);const b=(mask<<10|r)^0x5412,g=i=>(b>>>i)&1;
+for(let i=0;i<=5;i++)set(8,i,g(i));set(8,7,g(6));set(8,8,g(7));set(7,8,g(8));for(let i=9;i<15;i++)set(14-i,8,g(i));
+for(let i=0;i<8;i++)set(n-1-i,8,g(i));for(let i=8;i<15;i++)set(8,n-15+i,g(i));set(8,n-8,1)};
+fmt(0);if(v>=7){let r=v;for(let i=0;i<12;i++)r=(r<<1)^((r>>>11)*0x1F25);const b=v<<12|r;for(let i=0;i<18;i++){const t=(b>>>i)&1,a=n-11+i%3,c=Math.floor(i/3);set(a,c,t);set(c,a,t)}}
+let i=0;for(let r=n-1;r>=1;r-=2){if(r==6)r=5;for(let vt=0;vt<n;vt++)for(let j=0;j<2;j++){const x=r-j,y=((r+1)&2)==0?n-1-vt:vt;if(!F[y][x]&&i<cw.length*8){M[y][x]=(cw[i>>>3]>>>(7-(i&7)))&1;i++}}}
+for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(!F[y][x]&&(x+y)%2==0)M[y][x]^=1;
+return M}})();
+const qrSvg=t=>{const M=QRM(t);if(!M)return '';const n=M.length;let d='';M.forEach((r,y)=>r.forEach((c,x)=>{if(c)d+=`M${x+4} ${y+4}h1v1h-1z`}));return `<svg viewBox="0 0 ${n+8} ${n+8}" width="132" height="132" shape-rendering="crispEdges" role="img" aria-label="QR code for this page"><rect width="${n+8}" height="${n+8}" fill="#fff"/><path d="${d}" fill="#102A54"/></svg>`};
+
+if(/^https?:/.test(location.protocol)){const q=qrSvg(location.origin+location.pathname);if(q){document.getElementById('qr').innerHTML=q;document.getElementById('qrb').hidden=false}}
 try{speechSynthesis.getVoices()}catch(e){}
 render();
 }
