@@ -322,26 +322,34 @@ body.playing .cap{display:flex;position:fixed;left:0;right:0;top:0;z-index:50;ga
 .grid{display:flex;align-items:center;justify-content:center;gap:56px}
 .pitch{display:block;flex:0 1 470px;min-width:260px;color:var(--ink);font-family:Poppins,sans-serif}
 .pitch .eb{margin:0 0 10px;color:var(--blue);font-weight:600;font-size:14px;letter-spacing:.02em}
-.pitch h1{font-size:clamp(26px,2.6vw,36px);line-height:1.18;letter-spacing:-.015em;margin:0 0 22px;font-weight:700}
-.ba{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.pitch h1{font-size:clamp(26px,2.5vw,34px);line-height:1.18;letter-spacing:-.015em;margin:0 0 18px;font-weight:700}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
 .ba div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:14px;line-height:1.45;color:var(--body)}
 .ba div+div{border-color:var(--blue);box-shadow:inset 3px 0 0 var(--blue)}
 .ba b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:4px}
-.stk{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-bottom:22px;font-size:13px;color:var(--muted)}
+.stk{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-bottom:18px;font-size:13px;color:var(--muted)}
 .stk span{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:5px 8px;color:var(--ink);font-weight:600;font-size:13.5px;line-height:1.2}
 .stk small{display:block;font-weight:400;color:var(--muted);font-size:11.5px}
+.stk .hot{border-color:var(--teal);background:var(--tealt)}
+.mf{margin:-8px 0 22px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 12px 8px}
+.mf svg{display:block}
+.mf figcaption{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;font-size:13px;color:var(--muted);margin-top:4px}
+.mf figcaption b{color:var(--ink);font-size:18px;font-variant-numeric:tabular-nums}
+#mfl{flex:1 1 100%;font-size:12.5px;color:var(--teal);min-height:1.4em}
+.mf .ill{margin:2px 0 0;font-size:11px;color:var(--muted)}
+#mfst.ping rect{fill:#0d8a90}
 .pitch .watch{width:auto;display:inline-flex;background:var(--blue);color:#fff;border:0;padding:0 20px;min-height:50px;font-size:16px}
-.qrb{display:flex;align-items:center;gap:14px;margin-top:22px}
+.act{display:flex;align-items:center;gap:20px;flex-wrap:wrap}.qrb{display:flex;align-items:center;gap:10px}.qrb svg{width:88px;height:88px}.qrb p{max-width:9ch!important;font-size:13px!important}.act .watch{padding:0 16px;font-size:15px}
 .qrb svg{border-radius:8px;border:1px solid var(--line);flex:none}
 .qrb p{margin:0;font-size:14px;font-weight:600;max-width:16ch}
-.pitch .fine{margin-top:18px;font-size:12px;color:var(--muted)}
+.pitch .fine{margin-top:14px;font-size:12px;color:var(--muted)}
 .pitch .fine a{color:var(--blue)}
 .hl{display:none}
 .stage{flex:none}
 .cap,body.playing .cap{display:flex;visibility:hidden;position:static;width:392px;min-height:64px;margin-top:12px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:8px 8px 8px 14px}
 body.playing .cap{visibility:visible}
 .cap button{border-color:var(--line);color:var(--blue)}body.playing #scr{padding-top:0}.cap{position:relative;overflow:hidden;min-height:96px;align-content:center}.cdn{background:var(--line)}#cpz{background:var(--blue);color:#fff;border-color:var(--blue)}
-.screen,.screen[id]{height:min(780px,calc(100dvh - 160px))}
+.screen,.screen[id]{height:min(780px,calc(100dvh - 182px))}
 }
 </style>
 </head><body>
@@ -355,9 +363,20 @@ body.playing .cap{visibility:visible}
 <p class="eb">Kisan Catalog · किसान कैटलॉग</p>
 <h1>A farmer who can't fill forms lists her turmeric on ONDC in minutes, by speaking Hindi.</h1>
 <div class="ba"><div><b>Today</b>Long English forms, a photographer and an agent.</div><div><b>With this</b>She speaks Hindi and gets a photo, a listing and a printed label.</div></div>
-<div class="stk"><span>Bhashini<small>voice</small></span>→<span>DigiCatalog<small>catalogue</small></span>→<span>ONDC<small>every buyer app</small></span>→<span>UPI<small>payment</small></span></div>
-<button class="watch" data-play="1">▶ Watch Sunita's story (4 min)</button>
-<div class="qrb" id="qrb" hidden><div id="qr"></div><p>Scan to try it on your phone</p></div>
+<div class="stk"><span>Bhashini<small>voice</small></span>→<span>DigiCatalog<small>catalogue</small></span>→<span>ONDC<small>network</small></span>→<span class="hot">Transactions<small>orders, money</small></span></div>
+<figure class="mf" aria-label="Illustration: orders from buyer apps reach Sunita over ONDC, and the money flows to her">
+<svg id="mfs" viewBox="0 0 440 150" width="100%" role="img" aria-hidden="true">
+<g fill="none" stroke="#cfd8e6" stroke-width="2"><path id="mfp0" d="M112 25 C160 25 165 75 194 75 L322 75"/><path id="mfp1" d="M112 75 L322 75"/><path id="mfp2" d="M112 125 C160 125 165 75 194 75 L322 75"/></g>
+<g font-family="Poppins,sans-serif" font-size="11" font-weight="600" text-anchor="middle">
+<g fill="#fff" stroke="#d5dde9"><rect x="8" y="12" width="104" height="26" rx="13"/><rect x="8" y="62" width="104" height="26" rx="13"/><rect x="8" y="112" width="104" height="26" rx="13"/></g>
+<g fill="#102A54"><text x="60" y="29">Buyer app · Pune</text><text x="60" y="79">Buyer app · Delhi</text><text x="60" y="129">Buyer app · Patna</text></g>
+<circle cx="220" cy="75" r="27" fill="#2075bc"/><text x="220" y="79" fill="#fff" font-size="12">ONDC</text>
+<g id="mfst"><rect x="322" y="50" width="112" height="50" rx="12" fill="#119DA4"/><text x="378" y="71" fill="#fff" font-size="12">Sunita's store</text><text x="378" y="88" fill="#e3f5f5" font-weight="400">Turmeric · ₹180</text></g>
+</g><g id="mft"></g></svg>
+<figcaption><span><b id="mfo">0</b> <i id="mfw" style="font-style:normal">orders</i> today</span><span><b id="mfe">₹0</b> paid to Sunita</span><span id="mfl"></span></figcaption>
+<p class="ill">Illustration with sample data, not network figures.</p>
+</figure>
+<div class="act"><button class="watch" data-play="1">▶ Watch Sunita's story (4 min)</button><div class="qrb" id="qrb" hidden><div id="qr"></div><p>Scan to try it on your phone</p></div></div>
 <p class="fine">Prototype. Names, numbers and prices are sample data. <a href="/walkthrough">Engineering walkthrough</a></p>
 </section>
 <div class="stage">
@@ -641,7 +660,7 @@ pack:'Now packaging: she picks a format and sees the cost per packet.',
 label:'A compliant label is built from the catalogue record.',
 print:'A nearby press prints it. She pays by UPI.',
 reveal:'What just happened: her words became a catalogue entry any ONDC buyer app can show.',
-done:'Her turmeric is live on ONDC, and her packets are being printed.'};
+done:'Her turmeric is live on ONDC. Orders can now come from any buyer app, and the money comes to her.'};
 const ORDER=Object.keys(CAP);
 let PL=null;
 const capt=document.getElementById('capt'),cpz=document.getElementById('cpz');
@@ -723,6 +742,15 @@ return M}})();
 const qrSvg=t=>{const M=QRM(t);if(!M)return '';const n=M.length;let d='';M.forEach((r,y)=>r.forEach((c,x)=>{if(c)d+=`M${x+4} ${y+4}h1v1h-1z`}));return `<svg viewBox="0 0 ${n+8} ${n+8}" width="132" height="132" shape-rendering="crispEdges" role="img" aria-label="QR code for this page"><rect width="${n+8}" height="${n+8}" fill="#fff"/><path d="${d}" fill="#102A54"/></svg>`};
 
 if(/^https?:/.test(location.protocol)){const q=qrSvg(location.origin+location.pathname);if(q){document.getElementById('qr').innerHTML=q;document.getElementById('qrb').hidden=false}}
+(()=>{const svg=document.getElementById('mfs');if(!svg)return;const P=[0,1,2].map(i=>document.getElementById('mfp'+i)),T=document.getElementById('mft'),st=document.getElementById('mfst');
+const C=['Pune','Delhi','Patna'],o=document.getElementById('mfo'),e=document.getElementById('mfe'),l=document.getElementById('mfl'),pitch=document.querySelector('.pitch');
+let n=0,sum=0;const show=(q,c)=>{n++;sum+=q*180;o.textContent=n;document.getElementById('mfw').textContent=n==1?'order':'orders';e.textContent=inr(sum);l.textContent=`Latest: ${q} packet${q>1?'s':''} from ${c} · ${inr(q*180)}`};
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){[[2,'Pune'],[1,'Delhi'],[3,'Patna']].forEach(([q,c])=>show(q,c));return}
+const NS='http://www.w3.org/2000/svg',mk=(r,f,txt)=>{const g=document.createElementNS(NS,'g');const c=document.createElementNS(NS,'circle');c.setAttribute('r',r);c.setAttribute('fill',f);g.appendChild(c);if(txt){const t=document.createElementNS(NS,'text');t.setAttribute('y','4');t.setAttribute('text-anchor','middle');t.setAttribute('font-size','11');t.setAttribute('font-weight','700');t.setAttribute('fill','#102A54');t.textContent=txt;g.appendChild(t)}T.appendChild(g);return g};
+const fly=(p,g,ms,done)=>{const L=p.getTotalLength(),t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/ms),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,pt=p.getPointAtLength(e*L);g.setAttribute('transform',`translate(${pt.x} ${pt.y})`);if(k<1)requestAnimationFrame(f);else{g.remove();if(done)done()}};requestAnimationFrame(f)};
+const tick=()=>{if(document.hidden||getComputedStyle(pitch).display=='none')return;if(n>=40){n=0;sum=0}const i=Math.floor(Math.random()*3),q=1+Math.floor(Math.random()*3);
+ fly(P[i],mk(5,'#2075bc'),1600);setTimeout(()=>fly(P[i],mk(9,'#F2B622','₹'),1600,()=>{show(q,C[i]);st.classList.add('ping');setTimeout(()=>st.classList.remove('ping'),300)}),350)};
+setTimeout(tick,600);setInterval(tick,2600)})();
 if(/^https?:/.test(location.protocol))setTimeout(()=>S.map(x=>x.id).concat('heard').forEach(id=>fetch('audio/'+id+'.mp3').then(r=>r.ok?r.blob():null).then(b=>{if(b)CL[id]=URL.createObjectURL(b)}).catch(()=>{})),1500);
 addEventListener('keydown',e=>{if(PL&&e.code=='Space'){e.preventDefault();if(!e.repeat)togglePause()}});addEventListener('keyup',e=>{if(PL&&e.code=='Space')e.preventDefault()});
 try{speechSynthesis.getVoices()}catch(e){}
