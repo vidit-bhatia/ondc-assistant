@@ -352,7 +352,7 @@ body.playing .cap{visibility:visible}
 <h1>A farmer who can't fill forms lists her turmeric on ONDC in minutes, by speaking Hindi.</h1>
 <div class="ba"><div><b>Today</b>Long English forms, a photographer and an agent.</div><div><b>With this</b>She speaks Hindi and gets a photo, a listing and a printed label.</div></div>
 <div class="stk"><span>Bhashini<small>voice</small></span>→<span>DigiCatalog<small>catalogue</small></span>→<span>ONDC<small>every buyer app</small></span>→<span>UPI<small>payment</small></span></div>
-<button class="watch" data-play="1">▶ Watch Sunita's story (90 sec)</button>
+<button class="watch" data-play="1">▶ Watch Sunita's story (2 min)</button>
 <div class="qrb" id="qrb" hidden><div id="qr"></div><p>Scan to try it on your phone</p></div>
 <p class="fine">Prototype. Names, numbers and prices are sample data. <a href="/walkthrough">Engineering walkthrough</a></p>
 </section>
@@ -403,7 +403,7 @@ const inr=n=>'₹'+n.toLocaleString('en-IN',{maximumFractionDigits:2});
 
 const S=[
 {id:'home',j:'Choose a flow',t:'फ़्लो चुनें',say:'किसका काम देखना है? एक चुनिए।',
- body:()=>`<div class="intro"><div class="hl">A farmer who can't fill forms lists her turmeric on ONDC in minutes, by speaking Hindi.</div>Prototype. Tap the mic to simulate speaking; the sample answer appears. Turn on sound to hear the assistant in Hindi.</div><button class="hero" data-go="lang"><span class="ic">${fic('haldi',40)}</span><span><b>सुनीता, हल्दी पाउडर</b><small>Sunita, turmeric powder · पहली बार: सूची, लेबल और छपाई</small></span></button><button class="watch" data-play="1">▶ Watch Sunita's story (90 sec)</button><details class="more"><summary>See more journeys</summary><div class="choices one">${[['f_cart','रमेश, फल का ठेला','रोज़ का ताज़ा माल और दाम ऑनलाइन','store'],['c_add','सुनीता, दूसरा उत्पाद','आम का अचार, सिर्फ़ नए सवाल','pkgplus'],['d_fix','सुनीता, उत्पाद में सुधार','जाँच में निकली गलती, आवाज़ से ठीक','pkgcheck']].map(([g,a,b,k])=>`<button class="ch" data-go="${g=='d_fix'?'d_alert':g}" style="flex-direction:row;align-items:center;gap:12px">${fic(k,40)}<span>${a}<small style="display:block">${b}</small></span></button>`).join('')}</div></details><p class="note">Names, numbers and prices are sample data.</p>`,
+ body:()=>`<div class="intro"><div class="hl">A farmer who can't fill forms lists her turmeric on ONDC in minutes, by speaking Hindi.</div>Prototype. Tap the mic to simulate speaking; the sample answer appears. Turn on sound to hear the assistant in Hindi.</div><button class="hero" data-go="lang"><span class="ic">${fic('haldi',40)}</span><span><b>सुनीता, हल्दी पाउडर</b><small>Sunita, turmeric powder · पहली बार: सूची, लेबल और छपाई</small></span></button><button class="watch" data-play="1">▶ Watch Sunita's story (2 min)</button><details class="more"><summary>See more journeys</summary><div class="choices one">${[['f_cart','रमेश, फल का ठेला','रोज़ का ताज़ा माल और दाम ऑनलाइन','store'],['c_add','सुनीता, दूसरा उत्पाद','आम का अचार, सिर्फ़ नए सवाल','pkgplus'],['d_fix','सुनीता, उत्पाद में सुधार','जाँच में निकली गलती, आवाज़ से ठीक','pkgcheck']].map(([g,a,b,k])=>`<button class="ch" data-go="${g=='d_fix'?'d_alert':g}" style="flex-direction:row;align-items:center;gap:12px">${fic(k,40)}<span>${a}<small style="display:block">${b}</small></span></button>`).join('')}</div></details><p class="note">Names, numbers and prices are sample data.</p>`,
  tech:{h:'Four flows, one assistant',tags:['New'],req:'J1 to J4, J6 to J8',p:'Pick a seller to follow. F1 is a first-time farmer with a packaged product. F2 is a fruit vendor whose stock and prices change every day. F3 is a returning seller adding a product. F4 is a product the reviewer sent back.',api:'—'}},
 {id:'lang',j:'F1 Sunita: J1 Onboarding',t:'भाषा चुनें',say:'नमस्ते! अपनी भाषा चुनिए।',
  body:()=>`<div class="choices">${['हिन्दी','मराठी','తెలుగు','தமிழ்','বাংলা','English'].map((l,i)=>`<button class="ch ${i==0?'on':''}" data-go="otp">${l}<small>${['Hindi','Marathi','Telugu','Tamil','Bengali','English'][i]}</small></button>`).join('')}</div><p class="note">फ़ोन की भाषा से हिन्दी पहले से चुनी गई है।</p>`,
@@ -590,6 +590,10 @@ let HV=null;const pickHV=()=>{try{HV=speechSynthesis.getVoices().filter(v=>/^hi/
 try{pickHV();speechSynthesis.addEventListener('voiceschanged',pickHV)}catch(e){}
 const spoken=t=>t.replace(/(\d),(?=\d)/g,'$1').replace(/FSSAI/g,'एफ़ एस एस ए आई').replace(/OTP/g,'ओ टी पी').replace(/UPI/g,'यू पी आई').replace(/PDF/g,'पी डी एफ़').replace(/ONDC/g,'ओ एन डी सी').replace(/CSC/g,'सी एस सी').replace(/SMS/g,'एस एम एस').replace(/WhatsApp/g,'व्हाट्सऐप').replace(/₹\s?([\d,]+)/g,'$1 रुपये').replace(/(\d{5}) (\d{5})/g,'$1$2').replace(/\d{5,}/g,m=>m.split('').join(' '));
 const speak=t=>{if(!st.voice)return;try{speechSynthesis.cancel();if(!HV)pickHV();if(!HV)return;spoken(t).replace(/([।?!,])\s*/g,'$1\n').split('\n').filter(x=>x.trim()).forEach(p=>{const u=new SpeechSynthesisUtterance(p);u.voice=HV;u.lang=HV.lang;u.rate=.92;u.pitch=1;speechSynthesis.speak(u)})}catch(e){}};
+let AU=null;const CL={};
+const hush=()=>{if(AU){AU.pause();AU=null}try{speechSynthesis.cancel()}catch(e){}};
+const say=(id,t)=>{hush();if(!st.voice)return;const a=new Audio(CL[id]||'audio/'+id+'.mp3');AU=a;const fb=()=>{if(AU===a){AU=null;speak(t)}};a.onerror=fb;const p=a.play();if(p)p.catch(fb)};
+const busy=()=>{if(AU&&!AU.paused&&!AU.ended)return true;try{return speechSynthesis.speaking}catch(e){return false}};
 function foot(sc){
  const f=sc.foot||'';const [k,a,l]=f.split(':');
  if(sc.mic&&!st.heard)return `<div style="flex:1">${st.listen?'<div class="wave">'+Array.from({length:14},(_,i)=>`<i style="height:${20+((i*37)%70)}%"></i>`).join('')+'</div>':''}<button class="mic ${st.listen?'live':''}" id="mic" aria-label="बोलिए">${svgI.mic}</button><div class="miclbl">${st.listen?'सुन रही हूँ…':'दबाकर बोलिए'}</div></div>`;
@@ -634,10 +638,11 @@ label:'A compliant label is built from the catalogue record.',
 print:'A nearby press prints it. She pays by UPI.',
 reveal:'What just happened: her words became a catalogue entry any ONDC buyer app can show.',
 done:'Her turmeric is live on ONDC, and her packets are being printed.'};
-const ORDER=Object.keys(CAP),LONG={extract:4500,review:4500,status:3500,label:5500,reveal:4000,done:4500};
+const ORDER=Object.keys(CAP),LONG={extract:3500,review:3000,status:2500,label:4500,reveal:3000,done:3500};
 let PL=null;
 const capt=document.getElementById('capt'),cpz=document.getElementById('cpz');
 const wait=ms=>new Promise(r=>{let left=ms;const t=()=>{if(!PL)return r(false);if(!PL.paused)left-=100;if(left<=0)return r(true);setTimeout(t,100)};setTimeout(t,100)});
+const settle=async min=>{if(!await wait(min))return false;for(let n=0;busy()&&n<150;n++)if(!await wait(100))return false;return wait(500)};
 const tap=q=>{const b=scr.querySelector(q);if(b)b.click()};
 function stopPlay(){PL=null;document.body.classList.remove('playing')}
 async function play(){
@@ -646,24 +651,24 @@ async function play(){
   if(PL!==me)return;
   if(S[cur].id!=id)go(id);
   capt.textContent=CAP[id];
-  if(S[cur].mic){if(!await wait(1200))return;tap('#mic');if(!await wait(2800))return}
+  if(S[cur].mic){if(!await settle(600))return;tap('#mic');if(!await wait(1500))return}
   if(id=='photo')for(let k=0;k<3;k++){if(!await wait(600))return;tap('#shut')}
-  if(id=='reveal')for(const k of [0,1]){if(!await wait(3500))return;const el=scr.querySelectorAll('.rvt')[k];if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}
-  if(!await wait(LONG[id]||2200))return;
+  if(id=='reveal')for(const k of [0,1]){if(!await settle(2500))return;const el=scr.querySelectorAll('.rvt')[k];if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}
+  if(!await settle(LONG[id]||1200))return;
   if(id!='done')tap('.foot .btn.yes');
  }
  if(PL===me)stopPlay();
 }
-const HIST=[];function go(id,redo,bk){const i=idx(id);if(i<0)return;if(!bk&&i!==cur)HIST.push(cur);if(id=='home')HIST.length=0;cur=i;st.heard=false;st.listen=false;if(id=='photo'&&!redo)st.shots=0;if(id=='f_morning')st.fruits.kela.q=10;render();speak(S[cur].say)}
+const HIST=[];function go(id,redo,bk){const i=idx(id);if(i<0)return;if(!bk&&i!==cur)HIST.push(cur);if(id=='home')HIST.length=0;cur=i;st.heard=false;st.listen=false;if(id=='photo'&&!redo)st.shots=0;if(id=='f_morning')st.fruits.kela.q=10;render();say(S[cur].id,S[cur].say)}
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
  if(b.dataset.play){play();return}
- if(b.id=='cpz'){if(PL){PL.paused=!PL.paused;b.textContent=PL.paused?'Resume':'Pause';try{PL.paused?speechSynthesis.pause():speechSynthesis.resume()}catch(x){}}return}
- if(b.id=='cst'){stopPlay();try{speechSynthesis.cancel()}catch(x){}return}
+ if(b.id=='cpz'){if(PL){PL.paused=!PL.paused;b.textContent=PL.paused?'Resume':'Pause';try{PL.paused?speechSynthesis.pause():speechSynthesis.resume()}catch(x){}if(AU)PL.paused?AU.pause():AU.play().catch(()=>{})}return}
+ if(b.id=='cst'){stopPlay();hush();return}
  if(PL&&e.isTrusted&&scr.contains(b)&&b.id!='vt')stopPlay();
- if(b.id=='vt'){st.voice=!st.voice;try{if(!st.voice)speechSynthesis.cancel()}catch(x){}render();return}
- if(b.id=='rp'){const v=st.voice;st.voice=true;speak(S[cur].say);st.voice=v;return}
- if(b.id=='mic'){if(st.listen)return;st.listen=true;render();setTimeout(()=>{st.listen=false;st.heard=true;render();if(S[cur].after)speak('मैंने यह सुना। देख लीजिए।')},1300);return}
+ if(b.id=='vt'){st.voice=!st.voice;if(!st.voice)hush();render();return}
+ if(b.id=='rp'){const v=st.voice;st.voice=true;say(S[cur].id,S[cur].say);st.voice=v;return}
+ if(b.id=='mic'){if(st.listen)return;st.listen=true;render();setTimeout(()=>{st.listen=false;st.heard=true;render();if(S[cur].after)say('heard','मैंने यह सुना। देख लीजिए।')},1300);return}
  if(b.id=='shut'){st.shots++;render();return}
  if(b.dataset.jump){go(S[+b.dataset.jump].id);document.querySelector('.phone').scrollIntoView({block:'nearest',behavior:'smooth'});return}
  if(b.dataset.set){const k=b.dataset.set;st[k]=['brand','pack','qty'].includes(k)?+b.dataset.v:b.dataset.v;render();return}
@@ -700,6 +705,7 @@ return M}})();
 const qrSvg=t=>{const M=QRM(t);if(!M)return '';const n=M.length;let d='';M.forEach((r,y)=>r.forEach((c,x)=>{if(c)d+=`M${x+4} ${y+4}h1v1h-1z`}));return `<svg viewBox="0 0 ${n+8} ${n+8}" width="132" height="132" shape-rendering="crispEdges" role="img" aria-label="QR code for this page"><rect width="${n+8}" height="${n+8}" fill="#fff"/><path d="${d}" fill="#102A54"/></svg>`};
 
 if(/^https?:/.test(location.protocol)){const q=qrSvg(location.origin+location.pathname);if(q){document.getElementById('qr').innerHTML=q;document.getElementById('qrb').hidden=false}}
+if(/^https?:/.test(location.protocol))setTimeout(()=>S.map(x=>x.id).concat('heard').forEach(id=>fetch('audio/'+id+'.mp3').then(r=>r.ok?r.blob():null).then(b=>{if(b)CL[id]=URL.createObjectURL(b)}).catch(()=>{})),1500);
 try{speechSynthesis.getVoices()}catch(e){}
 render();
 }
