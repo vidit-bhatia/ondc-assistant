@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kisan Catalog Assistant</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a production fintech-grade Android app shown to colleagues, engineering notes beside it
+   IDEA ONDC's own design language applied to a seller app: calm, precise, trustworthy
+   PICTURE the live phone screen, drawn as a shipped app (Material-style app bar, cards, list rows)
+   COLOUR white and cool grey surfaces, ONDC blue #2075bc primary, navy #102A54 text, teal #119DA4 status, gold only for the progress accent
+   TYPE Poppins for Latin, Noto Sans Devanagari for Hindi
+   LAYOUT laptop: phone left, notes right; phone: title, phone, notes */
+:root{color-scheme:light;--bg:#eef2f7;--paper:#ffffff;--surface:#f6f8fb;--ink:#102A54;--body:#2b3445;--muted:#616362;--line:#e2e7ef;--blue:#2075bc;--blued:#185f9a;--bluel:#eaf3fb;--cyan:#2bace2;--teal:#119DA4;--tealt:#e3f5f5;--gold:#F2B622;--warn:#b45309;--warnl:#fff7e6;--err:#b42318;--errl:#fdecea}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--body);font:15px/1.5 Poppins,"Noto Sans Devanagari",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding-block:28px 48px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header h1{font-size:clamp(28px,3.6vw,40px);line-height:1.1;letter-spacing:-.02em;margin:0 0 8px;color:var(--ink);font-weight:700}
+header p{margin:0 0 24px;color:var(--muted);max-width:72ch}
+.grid{display:grid;grid-template-columns:minmax(0,392px) minmax(0,1fr);gap:40px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.phone{background:#1a1d23;border-radius:44px;padding:10px;max-width:392px;width:100%;margin:0 auto;box-shadow:0 24px 48px -24px rgba(16,42,84,.45)}
+.screen{background:var(--surface);color:var(--body);border-radius:35px;height:780px;display:flex;flex-direction:column;overflow:hidden;position:relative}
+@media(max-width:600px){.phone{border-radius:30px;padding:7px}.screen{border-radius:24px;height:min(760px,calc(100svh - 40px))}}
+.status{display:flex;justify-content:space-between;padding:10px 22px 4px;font-size:12px;font-weight:600;color:var(--ink);background:var(--paper)}
+.appbar{display:flex;align-items:center;gap:12px;padding:8px 14px 12px;background:var(--paper)}
+.appbar .logo{width:36px;height:36px;border-radius:10px;background:var(--blue);display:grid;place-items:center;flex:none}
+.appbar b{font-size:16px;line-height:1.2;display:block;color:var(--ink);font-weight:600}
+.appbar small{color:var(--muted);font-size:12.5px}
+.appbar .sp{margin-left:auto;display:flex;gap:6px}
+.icon-btn{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;cursor:pointer;color:var(--blue)}
+.icon-btn[aria-pressed=false]{color:var(--muted);opacity:.6}
+.prog{height:3px;background:var(--line)}
+.prog i{display:block;height:100%;background:var(--blue);transition:width .4s}
+.body{flex:1;overflow-y:auto;padding:16px 14px 8px}
+.bot{display:flex;gap:10px;align-items:flex-start;margin-bottom:14px}
+.av{width:32px;height:32px;border-radius:16px;background:var(--bluel);flex:none;display:grid;place-items:center;color:var(--blue)}
+.bub{background:var(--paper);border:1px solid var(--line);border-radius:4px 14px 14px 14px;padding:11px 13px;font-size:17px;line-height:1.45;font-weight:500;color:var(--ink)}
+.bub .re{display:inline-flex;align-items:center;gap:5px;margin-top:6px;font-size:12.5px;color:var(--blue);background:none;border:0;padding:0;cursor:pointer;font-family:inherit;font-weight:600}
+.me{margin:0 0 14px auto;max-width:85%;background:var(--blue);color:#fff;border-radius:14px 4px 14px 14px;padding:10px 13px;font-size:15.5px;width:fit-content}
+.me small{display:block;font-size:12px;opacity:.85}
+.card{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:12px;background:var(--paper)}
+.card h4{margin:0 0 8px;font-size:12.5px;color:var(--muted);font-weight:600;letter-spacing:.01em}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font-size:14.5px}
+.kv span:nth-child(odd){color:var(--muted)}
+.kv b{color:var(--ink);font-weight:600}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.choices.one{grid-template-columns:minmax(0,1fr)}
+.ch{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--paper);cursor:pointer;text-align:left;font-family:inherit;color:var(--ink);font-size:16px;font-weight:600;line-height:1.3;display:flex;flex-direction:column;gap:4px;min-height:58px;position:relative}
+.ch small{font-size:12.5px;color:var(--muted);font-weight:400}
+.ch:hover{border-color:#b9cde3}
+.ch.on{border:2px solid var(--blue);background:var(--bluel);padding:11px 13px}
+.ch.on:not([data-fruit])::after{content:"";position:absolute;right:12px;top:12px;width:16px;height:16px;border-radius:8px;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12l4 4 8-8' stroke='white' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center/12px no-repeat}
+.foot{padding:10px 14px 18px;border-top:1px solid var(--line);display:flex;gap:10px;align-items:center;background:var(--paper)}
+.btn{flex:1;min-height:50px;border-radius:12px;border:0;font-family:inherit;font-size:16px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 16px}
+.yes{background:var(--blue);color:#fff}
+.yes:hover{background:var(--blued)}
+.no{background:#fff;color:var(--ink);border:1px solid var(--line);flex:0 0 auto}
+.btn:disabled{opacity:.4;cursor:default}
+.mic{width:64px;height:64px;border-radius:32px;border:0;background:var(--blue);cursor:pointer;display:grid;place-items:center;flex:none;margin:0 auto;box-shadow:0 0 0 6px var(--bluel)}
+.mic.live{animation:pulse 1s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 12px var(--bluel)}}
+@media(prefers-reduced-motion:reduce){.mic.live{animation:none}}
+.miclbl{text-align:center;font-size:12.5px;color:var(--muted);margin-top:6px}
+.wave{display:flex;gap:3px;justify-content:center;height:24px;align-items:center;margin-bottom:8px}
+.wave i{width:3px;border-radius:2px;background:var(--blue);height:30%}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12px;border-radius:6px;padding:2px 8px;background:var(--tealt);color:#0b6b70;font-weight:600}
+.chip.w{background:var(--errl);color:var(--err)}
+.cam{position:relative;height:290px;border-radius:12px;overflow:hidden;background:#1e2430;margin-bottom:10px}
+.cam svg{position:absolute;inset:0;width:100%;height:100%}
+.cam .tip{position:absolute;left:12px;right:12px;top:12px;background:rgba(16,42,84,.75);color:#fff;border-radius:8px;padding:6px 10px;font-size:13.5px}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.shot{border:1px dashed #c6d2e1;border-radius:10px;height:66px;display:grid;place-items:center;font-size:12px;color:var(--muted);text-align:center;padding:4px;background:var(--paper)}
+.shot.done{border:1px solid var(--teal);background:var(--tealt);color:#0b6b70;font-weight:600}
+.meter{margin-top:4px;font-size:12.5px;color:var(--muted)}
+.meter .bar{height:6px;border-radius:3px;background:var(--line);margin-top:4px;overflow:hidden}
+.meter .bar i{display:block;height:100%;background:var(--teal)}
+.stp{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin-bottom:10px;background:var(--paper)}
+.stp b{font-size:24px;flex:1;text-align:center;white-space:nowrap;color:var(--ink)}
+.stp button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:22px;cursor:pointer;color:var(--blue);font-family:inherit}
+.tl{list-style:none;margin:0 0 12px;padding:0;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:6px 14px}
+.tl li{display:flex;gap:10px;align-items:center;padding:7px 0;font-size:14.5px;color:var(--muted)}
+.tl li i{width:18px;height:18px;border-radius:9px;border:2px solid var(--line);flex:none}
+.tl li.ok{color:var(--ink);font-weight:500}
+.tl li.ok i{background:var(--teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12l4 4 8-8' stroke='white' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center/12px no-repeat;border-color:var(--teal)}
+.listing{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:12px;background:var(--paper)}
+.listing .im{height:150px}
+.listing .tx{padding:10px 12px;font-size:13px;color:var(--body)}
+.listing .tx b{font-size:14.5px;display:block;margin-bottom:4px;color:var(--ink)}
+.logo3{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-bottom:12px}
+.lbl{border:1px solid var(--line);border-radius:10px;padding:10px;font-family:Poppins,system-ui,sans-serif;color:#1d1a14;background:#fff;margin-bottom:12px}
+.lbl .fr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center;border-bottom:1px dashed #cfd6e0;padding-bottom:8px;margin-bottom:8px}
+.lbl .nm{font-size:18px;font-weight:700;line-height:1.15;color:var(--ink)}
+.lbl .nm small{display:block;font-size:12px;font-weight:600}
+.lbl .bk{display:grid;grid-template-columns:minmax(0,1fr) 74px;gap:8px;font-size:10px;line-height:1.4}
+.lbl table{border-collapse:collapse;width:100%;font-size:10px;margin:4px 0}
+.lbl td{border:1px solid #cfd6e0;padding:1px 4px;color:#1d1a14;font:inherit}
+.veg{width:14px;height:14px;border:2px solid #1f7a3f;display:inline-grid;place-items:center;vertical-align:middle}
+.veg::after{content:"";width:6px;height:6px;border-radius:3px;background:#1f7a3f}
+.chk{list-style:none;padding:0;margin:0;font-size:13px;columns:2;column-gap:12px;color:var(--ink)}
+.chk li{padding:2px 0 2px 20px;position:relative;break-inside:avoid}
+.chk li::before{content:"";position:absolute;left:2px;top:7px;width:10px;height:6px;border-left:2px solid var(--teal);border-bottom:2px solid var(--teal);transform:rotate(-45deg)}
+.note{font-size:12.5px;color:var(--muted)}
+.warnbox{background:var(--warnl);border:1px solid #f5d9a8;border-left:3px solid var(--warn);border-radius:8px;padding:10px 12px;font-size:14px;margin-bottom:12px;color:#5b3a0a}
+.mono{display:grid;place-items:center;border-radius:10px;background:var(--bluel);color:var(--blue);font-weight:600;flex:none}
+aside h2{font-size:21px;margin:2px 0 4px;color:var(--ink);line-height:1.2;font-weight:600}
+aside .j{color:var(--teal);font-weight:600;font-size:13px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:18px}
+.panel p{margin:6px 0 0;color:var(--body)}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 4px}
+.tag{font-size:12px;font-weight:600;border-radius:6px;padding:2px 8px}
+.t-Reuse{background:var(--tealt);color:#0b6b70}
+.t-Extend{background:#fff3d6;color:#7a5200}
+.t-New{background:var(--bluel);color:var(--blued)}
+.t-req{background:#f1f3f6;color:var(--muted)}
+.api{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;background:#0f1b30;border-radius:10px;padding:10px 12px;margin-top:12px;overflow-wrap:anywhere;color:#d6e4f5;white-space:pre-wrap}
+.nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 16px}
+@media(max-width:600px){.nav{grid-template-columns:minmax(0,1fr)}}
+.nav h3{grid-column:1/-1;margin:12px 0 2px;font-size:12.5px;color:var(--teal);font-weight:600}
+.nav button{background:none;border:0;color:var(--body);font:inherit;font-size:13.5px;text-align:left;padding:4px 8px;border-radius:8px;cursor:pointer}
+.nav button:hover{background:var(--surface)}
+.nav button.cur{background:var(--bluel);color:var(--blued);font-weight:600}
+.legend{font-size:13px;color:var(--muted);margin-top:12px}
+</style>
+
+</head><body>
+<div class="wrap">
+<header>
+<h1>Kisan Catalog Assistant, Hindi prototype</h1>
+<p>Four flows, all by voice in Hindi: a first-time farmer who catalogues turmeric powder and gets a label printed, a fruit vendor who takes the day's stock and prices online every morning, a returning seller adding a second product, and a product fixed after review. The microphone is simulated: tap it and the sample answer appears. Hindi speech plays if your browser has a Hindi voice. Names, numbers and prices are sample data.</p>
+</header>
+<div class="grid">
+<div class="phone"><div class="screen" id="scr"></div></div>
+<aside>
+<div class="panel" id="tech"></div>
+<div class="panel"><h2>Jump to a step</h2><div class="nav" id="nav"></div>
+<p class="legend"><span class="tag t-Reuse">Reuse</span> already in DigiCatalog · <span class="tag t-Extend">Extend</span> DigiCatalog change · <span class="tag t-New">New</span> built outside DigiCatalog</p></div>
+</aside>
+</div>
+</div>
+
+<script>
+{
+const st={voice:true,weight:'500 ग्राम',shelf:'12 महीने',fssai:'मेरा अपना नंबर है',price:180,stock:40,brand:0,pack:1,qty:100,shots:0,listen:false,heard:false};
+const BR=[{n:'सुनीता की हल्दी',e:'Sunita ki Haldi',c:'#102A54'},{n:'सतारा सोना',e:'Satara Sona',c:'#2075bc'},{n:'वडगाँव की धूप',e:'Wadgaon Dhoop',c:'#119DA4'}];
+const PK=[{n:'पुराने डिब्बे पर स्टिकर',e:'Sticker label',u:2.5},{n:'खड़ा पाउच + लेबल',e:'Kraft stand-up pouch',u:9},{n:'छपा हुआ पाउच',e:'Printed pouch, min 500',u:7}];
+const QT=[100,250,500];
+const FR={kela:['केला','Banana','दर्जन'],seb:['सेब','Apple','किलो'],papita:['पपीता','Papaya','नग'],anar:['अनार','Pomegranate','किलो'],mosambi:['मौसमी','Sweet lime','किलो'],angoor:['अंगूर','Grapes','किलो']};
+st.fruits={kela:{on:1,q:10,p:50},seb:{on:1,q:20,p:160},papita:{on:1,q:8,p:40},anar:{on:1,q:0,p:180},mosambi:{on:1,q:15,p:70},angoor:{on:0,q:6,p:120}};
+st.left='papita';
+const ICO={"kela": "<path d=\"M4 13c3.5-2 8-2 10 2a5.5 5.5 0 0 1 8 5\" /><path d=\"M5.15 17.89c5.52-1.52 8.65-6.89 7-12C11.55 4 11.5 2 13 2c3.22 0 5 5.5 5 8 0 6.5-4.2 12-10.49 12C5.11 22 2 22 2 20c0-1.5 1.14-1.55 3.15-2.11Z\" />", "seb": "<path d=\"M12 20.94c1.5 0 2.75 1.06 4 1.06 3 0 6-8 6-12.22A4.91 4.91 0 0 0 17 5c-2.22 0-4 1.44-5 2-1-.56-2.78-2-5-2a4.9 4.9 0 0 0-5 4.78C2 14 5 22 8 22c1.25 0 2.5-1.06 4-1.06Z\" /><path d=\"M10 2c1 .5 2 2 2 5\" />", "papita": "<path d=\"M2 22c1.25-.987 2.27-1.975 3.9-2.2a5.56 5.56 0 0 1 3.8 1.5 4 4 0 0 0 6.187-2.353 3.5 3.5 0 0 0 3.69-5.116A3.5 3.5 0 0 0 20.95 8 3.5 3.5 0 1 0 16 3.05a3.5 3.5 0 0 0-5.831 1.373 3.5 3.5 0 0 0-5.116 3.69 4 4 0 0 0-2.348 6.155C3.499 15.42 4.409 16.712 4.2 18.1 3.926 19.743 3.014 20.732 2 22\" /><path d=\"M2 22 17 7\" />", "anar": "<path d=\"M2 17a5 5 0 0 0 10 0c0-2.76-2.5-5-5-3-2.5-2-5 .24-5 3Z\" /><path d=\"M12 17a5 5 0 0 0 10 0c0-2.76-2.5-5-5-3-2.5-2-5 .24-5 3Z\" /><path d=\"M7 14c3.22-2.91 4.29-8.75 5-12 1.66 2.38 4.94 9 5 12\" /><path d=\"M22 9c-4.29 0-7.14-2.33-10-7 5.71 0 10 4.67 10 7Z\" />", "mosambi": "<path d=\"M21.66 17.67a1.08 1.08 0 0 1-.04 1.6A12 12 0 0 1 4.73 2.38a1.1 1.1 0 0 1 1.61-.04z\" /><path d=\"M19.65 15.66A8 8 0 0 1 8.35 4.34\" /><path d=\"m14 10-5.5 5.5\" /><path d=\"M14 17.85V10H6.15\" />", "angoor": "<path d=\"M22 5V2l-5.89 5.89\" /><circle cx=\"16.6\" cy=\"15.89\" r=\"3\" /><circle cx=\"8.11\" cy=\"7.4\" r=\"3\" /><circle cx=\"12.35\" cy=\"11.65\" r=\"3\" /><circle cx=\"13.91\" cy=\"5.85\" r=\"3\" /><circle cx=\"18.15\" cy=\"10.09\" r=\"3\" /><circle cx=\"6.56\" cy=\"13.2\" r=\"3\" /><circle cx=\"10.8\" cy=\"17.44\" r=\"3\" /><circle cx=\"5\" cy=\"19\" r=\"3\" />", "haldi": "<path d=\"M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z\" /><path d=\"M12 22V12\" /><path d=\"m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7\" /><path d=\"m7.5 4.27 9 5.15\" />", "store": "<path d=\"m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7\" /><path d=\"M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8\" /><path d=\"M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4\" /><path d=\"M2 7h20\" /><path d=\"M22 7v3a2 2 0 0 1-2 2a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7\" />", "pkgplus": "<path d=\"M16 16h6\" /><path d=\"M19 13v6\" /><path d=\"M21 10V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l2-1.14\" /><path d=\"m7.5 4.27 9 5.15\" /><polyline points=\"3.29 7 12 12 20.71 7\" /><line x1=\"12\" x2=\"12\" y1=\"22\" y2=\"12\" />", "pkgcheck": "<path d=\"m16 16 2 2 4-4\" /><path d=\"M21 10V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l2-1.14\" /><path d=\"m7.5 4.27 9 5.15\" /><polyline points=\"3.29 7 12 12 20.71 7\" /><line x1=\"12\" x2=\"12\" y1=\"22\" y2=\"12\" />"};
+/* Icons: Lucide (lucide.dev, ISC licence) */
+const fic=(k,z=32)=>`<span class="mono" style="width:${z}px;height:${z}px"><svg width="${Math.round(z*.56)}" height="${Math.round(z*.56)}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICO[k]||ICO.haldi}</svg></span>`;
+const cart=()=>photo('लाइव कैमरा · ठेले की फोटो',1);
+const frow=(k,extra)=>`<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)">${fic(k)}<b style="flex:1">${FR[k][0]}</b>${extra}</div>`;
+
+const svgI={
+mic:'<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="#fff"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
+spk:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg>',
+ok:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>',
+x:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+leaf:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>',
+av:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg>'};
+const photo=(label,dark)=>`<svg viewBox="0 0 240 150" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="pg${dark?'d':'l'}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${dark?'#2a3242':'#f3f5f9'}"/><stop offset="1" stop-color="${dark?'#151a24':'#e3e8f0'}"/></linearGradient></defs><rect width="240" height="150" fill="url(#pg${dark?'d':'l'})"/><g transform="translate(108 52)" fill="none" stroke="${dark?'#7d8aa3':'#9aa8bd'}" stroke-width="2" stroke-linejoin="round"><rect x="0" y="4" width="24" height="18" rx="3"/><circle cx="12" cy="13" r="5"/><path d="M7 4l2-4h6l2 4"/></g><text x="120" y="102" text-anchor="middle" font-size="11" font-family="Poppins,Noto Sans Devanagari,sans-serif" fill="${dark?'#9aa8bd':'#7a879b'}">${label}</text></svg>`;
+const turmeric=()=>photo('हल्दी पाउडर · उत्पाद फोटो');
+const logo=(b,sz=48)=>{const ini=b.e.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();return `<svg width="${sz}" height="${sz}" viewBox="0 0 48 48" style="flex:none"><rect width="48" height="48" rx="11" fill="${b.c}"/><text x="24" y="30.5" text-anchor="middle" font-size="17" font-weight="600" font-family="Poppins,sans-serif" fill="#fff" letter-spacing=".5">${ini}</text><rect x="14" y="35" width="20" height="2" rx="1" fill="#F2B622"/></svg>`};
+const qr=(n=25)=>{let s=91,c='';const R=()=>(s=s*16807%2147483647)/2147483647;const f=(x,y)=>`<rect x="${x}" y="${y}" width="7" height="7" fill="#000"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3" fill="#000"/>`;for(let y=0;y<n;y++)for(let x=0;x<n;x++){const fz=(x<8&&y<8)||(x>n-9&&y<8)||(x<8&&y>n-9);if(!fz&&R()>.52)c+=`<rect x="${x}" y="${y}" width="1" height="1"/>`}return `<svg viewBox="-1 -1 ${n+2} ${n+2}" width="70" height="70" shape-rendering="crispEdges"><rect x="-1" y="-1" width="${n+2}" height="${n+2}" fill="#fff"/>${c}${f(0,0)}${f(n-7,0)}${f(0,n-7)}</svg>`};
+const pouch=b=>`<svg viewBox="0 0 120 150" width="120" height="150"><path d="M20 18h80l6 122H14z" fill="#d8c3a0"/><path d="M20 18h80v9H20z" fill="#c4ab83"/><rect x="30" y="46" width="60" height="72" rx="4" fill="#fff"/><g transform="translate(48 52) scale(.5)">${logo(b)}</g><text x="60" y="94" font-size="8.5" text-anchor="middle" font-weight="600" font-family="Poppins,Noto Sans Devanagari,sans-serif" fill="#102A54">हल्दी पाउडर</text><text x="60" y="106" font-size="7" text-anchor="middle" font-family="Poppins,sans-serif" fill="#616362">Net 500 g</text></svg>`;
+const B=()=>BR[st.brand];
+const today=new Date(2026,11,1);
+const mm=d=>String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear();
+const bb=()=>{const m=parseInt(st.shelf)||12;const d=new Date(today);d.setMonth(d.getMonth()+m-1);return mm(d)};
+const inr=n=>'₹'+n.toLocaleString('en-IN',{maximumFractionDigits:2});
+
+const S=[
+{id:'home',j:'Choose a flow',t:'फ़्लो चुनें',say:'किसका काम देखना है? एक चुनिए।',
+ body:()=>`<div class="choices one">${[['lang','सुनीता, हल्दी पाउडर','पहली बार: शुरू करना, सूची बनाना, लेबल और छपाई','haldi'],['f_cart','रमेश, फल का ठेला','रोज़ का ताज़ा माल और दाम ऑनलाइन','store'],['c_add','सुनीता, दूसरा उत्पाद','आम का अचार, सिर्फ़ नए सवाल','pkgplus'],['d_fix','सुनीता, उत्पाद में सुधार','जाँच में निकली गलती, आवाज़ से ठीक','pkgcheck']].map(([g,a,b,k])=>`<button class="ch" data-go="${g=='d_fix'?'d_alert':g}" style="flex-direction:row;align-items:center;gap:12px">${fic(k,40)}<span>${a}<small style="display:block">${b}</small></span></button>`).join('')}</div>`,
+ tech:{h:'Four flows, one assistant',tags:['New'],req:'J1 to J4, J6 to J8',p:'Pick a seller to follow. F1 is a first-time farmer with a packaged product. F2 is a fruit vendor whose stock and prices change every day. F3 is a returning seller adding a product. F4 is a product the reviewer sent back.',api:'—'}},
+{id:'lang',j:'F1 Sunita: J1 Onboarding',t:'भाषा चुनें',say:'नमस्ते! अपनी भाषा चुनिए।',
+ body:()=>`<div class="choices">${['हिन्दी','मराठी','తెలుగు','தமிழ்','বাংলা','English'].map((l,i)=>`<button class="ch ${i==0?'on':''}" data-go="otp">${l}<small>${['Hindi','Marathi','Telugu','Tamil','Bengali','English'][i]}</small></button>`).join('')}</div><p class="note">फ़ोन की भाषा से हिन्दी पहले से चुनी गई है।</p>`,
+ foot:'next:otp',
+ tech:{h:'Language first',tags:['New'],req:'CV-1, CV-2',p:'The phone locale pre-selects a language; the list is configuration. Speech recognition, speech synthesis and translation go through the speech gateway (Bhashini first).',api:'speech-gateway: asr / tts / translate (hi-IN)'}},
+{id:'otp',j:'F1 Sunita: J1 Onboarding',t:'मोबाइल नंबर',say:'अपना मोबाइल नंबर बोलिए।',
+ mic:{me:'नौ आठ सात छह पाँच, चार तीन दो एक शून्य',sub:'98765 43210'},
+ after:()=>`<div class="card" style="text-align:center"><h4>क्या यह नंबर सही है?</h4><div style="font-size:28px;font-weight:600;letter-spacing:1px;color:var(--ink)">+91 98765 43210</div><p style="margin:6px 0 0;color:var(--muted);font-size:14px">सहायक नंबर बोलकर भी सुनाता है: "नौ आठ सात छह पाँच, चार तीन दो एक शून्य। सही है?"</p></div>`,
+ foot:'yn:otp_sent',
+ tech:{h:'Sign in with phone: read back and confirm',tags:['New'],req:'ID-1',p:'No password, no email and no profile form. The number is taken from speech or the SIM. Before any OTP is sent, the assistant shows the number in large digits and reads it back digit by digit. The seller confirms with हाँ or corrects it with नहीं, which asks for the number again. No OTP is sent to an unconfirmed number. DigiCatalog has no phone identity today.',api:'identity: (client-side read-back, no call until confirmed)'}},
+{id:'otp_sent',j:'F1 Sunita: J1 Onboarding',t:'OTP',say:'हमने 98765 43210 पर चार अंकों का OTP भेजा है। SMS आते ही यह अपने आप भर जाएगा।',
+ body:()=>`<div class="card"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><div><h4 style="margin:0">OTP भेजा गया</h4><div style="color:var(--muted);font-size:14px">+91 98765 43210 पर SMS</div></div><button class="btn no" data-go="otp" style="flex:none;width:auto;min-height:36px;padding:4px 12px;font-size:14px">नंबर बदलें</button></div><div style="display:flex;gap:10px;font-size:28px;font-weight:600;margin:14px 0 8px">${[4,8,2,1].map(d=>`<span style="border:1.5px solid var(--blue);border-radius:10px;width:48px;text-align:center;background:var(--bluel);color:var(--ink)">${d}</span>`).join('')}</div><div style="font-size:14px;color:var(--teal);font-weight:600">✓ SMS से अपने आप भरा, नंबर पक्का हुआ</div><div style="font-size:13px;color:var(--muted);margin-top:4px">OTP नहीं आया? 0:24 में दोबारा भेजें या कॉल पर सुनें</div></div>`,
+ foot:'next:consent',
+ tech:{h:'OTP sent, auto-filled and verified',tags:['New'],req:'ID-1',p:'The assistant says, in the seller\'s language, that a 4-digit OTP was sent to the confirmed number, and shows the same on screen. The OTP is auto-read from SMS (Android SMS Retriever). If it does not arrive, it can be resent after 30 seconds, or sent as a voice call. A "change number" action goes back to the number step. A wrong OTP three times locks sign-in for 10 minutes.',api:'identity: POST /otp/send {phone}\nidentity: POST /otp/verify {phone, otp}'}},
+{id:'consent',j:'F1 Sunita: J1 Onboarding',t:'शुरू करें',say:'अब हम आपके उत्पाद को ऑनलाइन ले जाने की प्रक्रिया शुरू करेंगे।',
+ body:()=>`<div class="card" style="text-align:center"><div style="height:150px">${turmeric()}</div><b style="font-size:20px">आपका उत्पाद, ऑनलाइन</b></div>`,
+ foot:'next:sell:शुरू करें',
+ tech:{h:'One line, then start',tags:['New'],req:'ID-3',p:'The seller hears one plain sentence and taps Start. That tap is recorded as consent, with the sentence that was played. What is public (product name, photos, price) and what is not (phone number, voice) is in a notice the seller can open at any time, not read out in the flow. Every seller joins DigiCatalog as an individual and owns their own new brand.',api:'identity: POST /consents {text_hash, audio_ref, ts}'}},
+{id:'sell',j:'F1 Sunita: J2 Catalogue',t:'क्या बेचना है',say:'आज आप क्या बेचना चाहती हैं? बोलकर बताइए।',
+ mic:{me:'हल्दी पाउडर, आधा किलो के पैकेट'},
+ foot:'next:category',
+ tech:{h:'Free speech to a category',tags:['New','Reuse'],req:'CT-1',p:'The conversation manager matches the spoken product to a DigiCatalog taxonomy leaf. "आधा किलो" is kept as a candidate net weight for later.',api:'backoffice: GET /api/v1/categories, /categories/sub\nconversation: classify -> grocery.spices_masala'}},
+{id:'category',j:'F1 Sunita: J2 Catalogue',t:'श्रेणी',say:'मसाले में हल्दी पाउडर। क्या यह सही है?',
+ body:()=>`<div class="card" style="text-align:center"><div style="height:150px">${turmeric()}</div><b style="font-size:22px">हल्दी पाउडर</b><div class="note">मसाले › हल्दी पाउडर · Grocery › Spices &amp; Masala</div></div>`,
+ foot:'yn:photo',
+ tech:{h:'Confirm with a picture',tags:['Reuse','New'],req:'CT-1, CV-3',p:'The leaf decides every later question: its template lists the required fields (title, net weight, ingredients, FSSAI number, diet type and more).',api:'backoffice: POST /api/v1/category-templates\n  {category:"Grocery", sub_category:"Spices & Masala"}'}},
+{id:'photo',j:'F1 Sunita: J2 Catalogue',t:'फोटो',say:'अब फोटो लेते हैं। हल्दी को सादे कपड़े पर रखिए और सामने से फोटो लीजिए।',
+ body:()=>{const tips=['सामने से फोटो लीजिए','अब पास से, पाउडर का रंग दिखे','अब हल्दी की गाँठ के साथ','तीनों फोटो अच्छी हैं'];return `<div class="cam">${turmeric()}<svg viewBox="0 0 100 100" preserveAspectRatio="none"><g stroke="#fff" stroke-width=".6" fill="none" opacity=".8"><path d="M8 20V8h12M80 8h12v12M92 80v12H80M20 92H8V80"/></g></svg><div class="tip">${tips[Math.min(st.shots,3)]}</div></div><div class="shots">${['सामने','पास से','गाँठ के साथ'].map((n,i)=>`<div class="shot ${st.shots>i?'done':''}">${st.shots>i?'✓ '+n+'<br>साफ़ · रोशनी ठीक':n}</div>`).join('')}</div>`},
+ foot:'shutter',
+ tech:{h:'Capture coaching on the phone',tags:['New','Reuse'],req:'CT-2, CT-3',p:'On-device checks for blur, light and background before a photo is kept. The three photos go to DigiCatalog as one product.',api:'ingestion: POST /v1/intake/images\n  media[0..2], category hint (ADR-0016, ADR-0040)'}},
+{id:'extract',j:'F1 Sunita: J2 Catalogue',t:'फोटो से जानकारी',say:'फोटो से मैंने यह समझा। क्या यह ठीक है?',
+ body:()=>`<div class="card"><h4>फोटो से मिली जानकारी</h4><div class="kv"><span>उत्पाद</span><b>हल्दी पाउडर</b><span>रंग</span><b>गहरा पीला</b><span>प्रकार</span><b><span class="veg"></span> शाकाहारी</b><span>पैकेट</span><b>कोई छपाई नहीं मिली</b></div></div><div class="warnbox">पैकेट पर कोई लेबल नहीं है। सूची बनने के बाद हम आपके लिए लेबल बना सकते हैं।</div>`,
+ foot:'yn:weight',
+ tech:{h:'AI reads the photos first',tags:['Reuse'],req:'CT-4, CV-5',p:'Category-aware extraction fills what the photos show, and the verify call checks photos against claims, so the interview only asks what is left.',api:'intelligence: product.extract (ADR-0030, ADR-0031)\nintelligence: product.verify (ADR-0057)'}},
+{id:'weight',j:'F1 Sunita: J2 Catalogue',t:'वज़न',say:'एक पैकेट में कितनी हल्दी होगी? आपने आधा किलो कहा था।',
+ body:()=>`<div class="choices">${['250 ग्राम','500 ग्राम','1 किलो','और कुछ'].map((w,i)=>`<button class="ch ${st.weight==w?'on':''}" data-set="weight" data-v="${w}"><svg width="${[26,34,44,30][i]}" height="${[30,40,50,30][i]}" viewBox="0 0 10 12"><path d="M1 1h8l1 11H0z" fill="#c9a26b"/></svg>${w}</button>`).join('')}</div>`,
+ foot:'next:ingredients',stars:1,
+ tech:{h:'Picture choices for closed questions',tags:['New','Reuse'],req:'CV-3, CV-5',p:'The answer is normalised to 500 g by DigiCatalog unit normalisation before it is saved as a draft.',api:'ingestion: POST /v1/intake/product {op:"save", net_weight:"500", uom:"g"}\n(ADR-0041, ADR-0077)'}},
+{id:'ingredients',j:'F1 Sunita: J2 Catalogue',t:'सामग्री',say:'इसमें क्या-क्या है? कुछ मिलाया है?',
+ mic:{me:'सिर्फ़ हल्दी, कुछ नहीं मिलाया'},
+ after:()=>`<div class="card"><h4>लिखा जाएगा</h4><div class="kv"><span>सामग्री</span><b>हल्दी 100%</b><span>मिलावट / रंग</span><b>नहीं</b></div></div>`,
+ foot:'yn:shelf',stars:2,
+ tech:{h:'Spoken answer to structured fields',tags:['Reuse','New'],req:'CV-4',p:'Transcribed, translated and split into ingredients and preservatives fields; read back before saving.',api:'ingestion: op:"save" {ingredients:"Turmeric (100%)", preservatives:"No"}'}},
+{id:'shelf',j:'F1 Sunita: J2 Catalogue',t:'कितने दिन चलेगी',say:'यह हल्दी कितने महीने तक अच्छी रहती है?',
+ body:()=>`<div class="choices">${['6 महीने','9 महीने','12 महीने','पता नहीं'].map(w=>`<button class="ch ${st.shelf==w?'on':''}" data-set="shelf" data-v="${w}">${w}${w=='पता नहीं'?'<small>हल्दी आम तौर पर 12 महीने</small>':''}</button>`).join('')}</div>`,
+ foot:'next:fssai',stars:3,
+ tech:{h:'Shelf life for the label',tags:['Extend'],req:'PK-8',p:'DigiCatalog has no shelf-life field today. It is needed to print a best-before date on each print run.',api:'new field: shelf_life_months'}},
+{id:'fssai',j:'F1 Sunita: J2 Catalogue',t:'FSSAI नंबर',say:'खाने की चीज़ बेचने के लिए FSSAI नंबर चाहिए। क्या आपके पास है?',
+ body:()=>`<div class="choices one">${[['मेरा अपना नंबर है','बोलकर बताइए, या प्रमाणपत्र की फोटो लीजिए'],['नहीं है, बनवाना है','हम मदद करेंगे, तब तक सूची ड्राफ़्ट में रहेगी']].map(([a,b])=>`<button class="ch ${st.fssai==a?'on':''}" data-set="fssai" data-v="${a}">${a}<small>${b}</small></button>`).join('')}</div>`,
+ foot:'next:maker',stars:3,
+ tech:{h:'Compliance, explained by voice',tags:['Reuse','New'],req:'CP-1, CP-2',p:'fssai_no is required for every grocery leaf and checked for 14 digits starting with 1 or 2. Without one, the product stays a draft while the compliance assistant helps with basic registration.',api:'cqi_rules: grocery:correctness:fssai_no:format\ncompliance: GET /rules?category=grocery.spices_masala'}},
+{id:'maker',j:'F1 Sunita: J2 Catalogue',t:'बनाने वाला',say:'पैकेट और सूची पर बनाने वाले का नाम और पता छपता है। अपना नाम और गाँव बताइए।',
+ mic:{me:'सुनीता देवी, वडगाँव, ज़िला सतारा'},
+ after:()=>`<div class="card"><h4>बनाने और पैक करने वाली</h4><div class="kv"><span>नाम</span><b>सुनीता देवी</b><span>पता</span><b>वडगाँव, सतारा, महाराष्ट्र</b><span>पिन कोड</span><b>415001 (GPS से)</b></div></div>`,
+ foot:'yn:story',stars:3,
+ tech:{h:'Asked only when needed',tags:['Reuse','New'],req:'ID-2, PK-3',p:'manufacturer is a required field for every grocery leaf and the label must carry the packer\'s address, so name and village are asked here, not at onboarding. The PIN code comes from GPS with permission.',api:'ingestion: op:"save" {manufacturer:"Sunita Devi, Wadgaon, Satara 415001"}'}},
+{id:'story',j:'F1 Sunita: J2 Catalogue',t:'आपकी कहानी',say:'अपनी हल्दी के बारे में बताइए। इसमें क्या खास है?',
+ mic:{me:'हम सतारा की लाल मिट्टी में बिना केमिकल खाद के उगाते हैं, धूप में सुखाकर पीसते हैं'},
+ after:()=>`<div class="card"><h4>कहानी में लिखेंगे</h4><div class="chips"><span class="chip">सतारा की लाल मिट्टी</span><span class="chip">धूप में सुखाई</span><span class="chip">किसान ने खुद पीसी</span></div></div><div class="warnbox"><b>"बिना केमिकल"</b> लिखने के लिए प्रमाणपत्र चाहिए। अभी यह पैकेट और सूची पर नहीं लिखेंगे।</div>`,
+ foot:'next:price',stars:4,
+ tech:{h:'Story, with claims guarded',tags:['Reuse','New'],req:'CT-5, CP-4',p:'Origin and method become the description through text enhancement. Claims that need proof (organic, chemical-free) are held back unless a certificate is attached as a document.',api:'intelligence: text.enhance (ADR-0091)\ningestion: documents[] (ADR-0054, ADR-0068)'}},
+{id:'price',j:'F1 Sunita: J2 Catalogue',t:'दाम और माल',say:'एक पैकेट का दाम कितना रखेंगी, और अभी कितने पैकेट हैं?',
+ body:()=>`<div class="card"><h4>एक पैकेट का दाम</h4><div class="stp"><button data-inc="price" data-d="-10" aria-label="कम">−</button><b>${inr(st.price)}</b><button data-inc="price" data-d="10" aria-label="ज़्यादा">+</button></div><h4>अभी कितने पैकेट</h4><div class="stp"><button data-inc="stock" data-d="-5" aria-label="कम">−</button><b>${st.stock} पैकेट</b><button data-inc="stock" data-d="5" aria-label="ज़्यादा">+</button></div><p class="note">आस-पास 500 ग्राम हल्दी ₹150 से ₹220 में बिकती है (नमूना)।</p></div>`,
+ foot:'next:brand',stars:5,
+ tech:{h:'Price and stock',tags:['Reuse','New'],req:'SL-3, SL-4',p:'Price and stock are saved on the draft. The price band shown is phase-2 price guidance from comparable published products.',api:'ingestion: op:"save" {price, stock}'}},
+{id:'brand',j:'F1 Sunita: J2 Catalogue',t:'ब्रांड',say:'हर सूची के साथ एक ब्रांड नाम चाहिए। आपके नाम और गाँव से ये तीन नाम बने हैं, जो पसंद हो वो चुनिए।',
+ body:()=>`<div class="logo3">${BR.map((b,i)=>`<button class="ch ${st.brand==i?'on':''}" data-set="brand" data-v="${i}" style="flex-direction:row;align-items:center;gap:12px">${logo(b)}<span>${b.n}<small style="display:block">${b.e}</small></span></button>`).join('')}</div><p class="note">नाम ट्रेडमार्क और DigiCatalog ब्रांड सूची से जाँचे गए हैं (नमूना)।</p>`,
+ foot:'next:review',stars:5,
+ tech:{h:'Every seller joins as a new brand',tags:['Reuse','New'],req:'PK-1',p:'brand_name is required for every grocery leaf, so the seller\'s own brand is created during cataloguing: names come from the seller\'s name, village and story, logos from an image model in a fixed style. The farmer becomes a new brand owner in DigiCatalog; no FPO or group mapping is needed.',api:'ingestion: POST /v1/intake/brand (ADR-0032, ADR-0044, ADR-0081)'}},
+{id:'review',j:'F1 Sunita: J2 Catalogue',t:'जाँच लीजिए',say:'आपकी सूची तैयार है। सुनिए: सतारा की हल्दी पाउडर, पाँच सौ ग्राम, धूप में सुखाई। दाम '+'एक सौ अस्सी रुपये। क्या भेज दूँ?',
+ body:()=>`<div class="listing"><div class="im">${turmeric()}</div><div class="tx"><b>Satara Turmeric Powder, 500 g, Sun-dried, Single Origin</b>Grown in the red soil of Satara, Maharashtra by Sunita Devi, sun-dried and ground on the farm. 100% turmeric, no added colour.<br><b style="margin-top:6px">${inr(st.price)} · ${st.stock} in stock</b></div></div><div class="card"><h4>गुणवत्ता जाँच</h4><div class="meter" style="margin:0">सारी ज़रूरी जानकारी पूरी · 100%<div class="bar"><i style="width:100%"></i></div></div></div>`,
+ foot:'submit:status',stars:5,
+ tech:{h:'Read back, then submit',tags:['Reuse','New'],req:'CT-5, CT-7, CV-4',p:'The English title and description are generated; the seller hears them in Hindi. The quality score drives the stars, not field names. A yes submits for review.',api:'ingestion: POST /v1/quality/score\ningestion: POST /v1/intake/product {op:"submit_for_review"} (ADR-0053)'}},
+{id:'status',j:'F1 Sunita: J2 Catalogue',t:'भेज दिया',say:'आपकी हल्दी भेज दी गई है। जाँच के बाद यह ऑनलाइन दिखेगी।',
+ body:()=>`<ul class="tl">${['जमा हुआ','जाँच हुई, सब सही','पहचान नंबर मिला: IND-0004821-01','ऑनलाइन, ONDC पर'].map((x,i)=>`<li class="${i<3?'ok':''}"><i></i>${x}</li>`).join('')}</ul><div class="card" style="background:#fff6dc;border-color:#f6d98a"><b style="font-size:18px">पैकेट नहीं है?</b><p style="margin:4px 0 0">हम आपके लिए ब्रांड, लेबल और पैकेट बना सकते हैं, सारी ज़रूरी जानकारी के साथ।</p></div>`,
+ foot:'next:pack:हाँ, पैकेट बनाएँ',
+ tech:{h:'Validate, dedup, PIN, review',tags:['Reuse'],req:'CT-8, SL-2',p:'DigiCatalog validates, deduplicates and assigns a PIN; the catalogue team reviews. A rejection would come back as a spoken question, not an error code.',api:'ingestion: GET /v1/jobs/{job_id}/status (ADR-0019)\nbackoffice: POST /api/v1/dedup/candidates/check\nbackoffice: POST /api/v1/brands/approve'}},
+{id:'pack',j:'F1 Sunita: J3 Pack and label',t:'पैकेट',say:'पैकेट कैसा चाहिए? हर एक का खर्च सुनिए।',
+ body:()=>`<div class="choices one">${PK.map((p,i)=>`<button class="ch ${st.pack==i?'on':''}" data-set="pack" data-v="${i}">${p.n}<small>${p.e} · ${inr(p.u)} प्रति पैकेट (नमूना)</small></button>`).join('')}</div><div style="display:flex;justify-content:center">${pouch(B())}</div>`,
+ foot:'next:label',
+ tech:{h:'Pack format with unit cost',tags:['New'],req:'PK-2',p:'Formats come from a template library suited to the product and quantity. Costs come from print partners near the seller.',api:'labels: GET /pack-formats?category=spices&net=500g'}},
+{id:'label',j:'F1 Sunita: J3 Pack and label',t:'लेबल',say:'लेबल तैयार है। इस पर सारी ज़रूरी जानकारी है। बैच के लिए आज की तारीख डाली है।',
+ body:()=>`<div class="lbl"><div class="fr">${logo(B(),52)}<div class="nm">${B().e}<small>हल्दी पाउडर · Turmeric Powder</small><small style="font-weight:400">Sun-dried, Satara · <span class="veg" style="width:12px;height:12px"></span> Net Qty 500 g</small></div></div><div class="bk"><div><b>Ingredients:</b> Turmeric (100%). No added colour or preservative.<br><b>Nutrition per 100 g (approx.):</b><table><tr><td>Energy</td><td>312 kcal</td></tr><tr><td>Protein</td><td>9.7 g</td></tr><tr><td>Carbohydrate</td><td>67.1 g</td></tr><tr><td>Fat</td><td>3.3 g</td></tr></table><b>Mfd. &amp; packed by:</b> Sunita Devi, Wadgaon, Satara 415001, Maharashtra<br><b>FSSAI Lic. No.</b> 21526012000123<br><b>MRP:</b> ${inr(st.price)} (incl. of all taxes) · <b>Unit price:</b> ${inr(st.price/5)} per 100 g<br><b>Batch:</b> ST-2612-01 · <b>Packed:</b> ${mm(today)} · <b>Best before:</b> ${bb()}<br>Store in a cool, dry place. Country of origin: India<br><b>Consumer care:</b> 080-4555-0123 (forwarded), care@example.in</div><div style="text-align:center">${qr()}<div style="font-size:9px">Scan for product details</div></div></div></div><div class="card"><h4>ज़रूरी जानकारी, जाँच पूरी</h4><ul class="chk">${['Name of food','Brand','Ingredients','Nutrition','Veg symbol','FSSAI number','Packer address','Net quantity','MRP and unit price','Batch number','Packing date','Best before','Storage','Origin','Consumer care','QR to product page'].map(x=>`<li>${x}</li>`).join('')}</ul></div>`,
+ foot:'next:print',
+ tech:{h:'Label from the catalogue record',tags:['Reuse','New','Extend'],req:'PK-3, PK-4, PK-5, PK-8',p:'Mandatory text sits in fixed template zones and comes from the DigiCatalog record. MRP, batch, packing and best-before dates are per print run. The QR resolves to the product\'s public page. Print is blocked until the checklist passes. Nutrition values are approximate sample figures.',api:'distribution: GET /catalog/IND-0004821-01/qr.png\nlabels: POST /labels {pin, template, batch, mrp} -> PDF\ncompliance: POST /labels/{id}/check'}},
+{id:'print',j:'F1 Sunita: J4 Print',t:'छपाई',say:'कितने पैकेट छपवाने हैं? पास की प्रेस तीन दिन में भेज देगी।',
+ body:()=>{const u=PK[st.pack].u,tot=Math.round(u*st.qty)+60;return `<div class="choices">${QT.map(q=>`<button class="ch ${st.qty==q?'on':''}" data-set="qty" data-v="${q}">${q} पैकेट<small>${inr(Math.round(u*q))}</small></button>`).join('')}<button class="ch" data-go="selfprint">खुद छपवाएँ<small>मुफ़्त PDF</small></button></div><div class="card"><h4>सतारा प्रिंट हाउस, 12 कि.मी. (नमूना)</h4><div class="kv"><span>पैकेट + लेबल</span><b>${inr(Math.round(u*st.qty))}</b><span>डिलीवरी</span><b>₹60</b><span>कुल</span><b>${inr(tot)}</b><span>पहुँचेगा</span><b>3 दिन में</b></div></div>`},
+ foot:'pay:done',
+ tech:{h:'Order print, pay by UPI',tags:['New'],req:'PK-6, PK-7',p:'Partners get a print-ready PDF (CMYK, bleed, crop marks). Pooling several sellers\' labels into one order for a lower unit cost is a later phase.',api:'print: POST /quotes, POST /orders, UPI collect'}},
+{id:'selfprint',j:'F1 Sunita: J4 Print',t:'खुद छपवाएँ',say:'PDF आपके फ़ोन में और WhatsApp पर भेज दिया है। किसी भी प्रिंट की दुकान या CSC पर छपवा सकती हैं।',
+ body:()=>`<div class="card"><h4>भेजी गई फ़ाइलें</h4><div class="kv"><span>लेबल PDF</span><b>A4, 12 लेबल प्रति पेज</b><span>शेयर फोटो</span><b>WhatsApp के लिए</b></div></div>`,
+ foot:'next:done:आगे',
+ tech:{h:'Free self-print path',tags:['New'],req:'PK-6',p:'Keeps cost near zero for very small batches. The PDF still carries the batch and dates for this run.',api:'labels: GET /labels/{id}.pdf'}},
+{id:'done',j:'F1 Sunita: J4 Print',t:'हो गया',say:'बधाई हो सुनीता जी! आपकी हल्दी ऑनलाइन है और पैकेट छप रहे हैं। जब पहुँचेंगे, मैं आपको बताऊँगी।',
+ body:()=>`<ul class="tl">${['हल्दी ONDC पर ऑनलाइन','छपाई का ऑर्डर हुआ','छप गया','भेज दिया','पहुँच गया'].map((x,i)=>`<li class="${i<2?'ok':''}"><i></i>${x}</li>`).join('')}</ul><div style="display:flex;justify-content:center">${pouch(B())}</div>`,
+ foot:'next:home:दूसरा फ़्लो चुनें',
+ tech:{h:'Live and tracked',tags:['Reuse','New'],req:'SL-1, SL-2',p:'Distribution delivers the published product to the seller app chosen at onboarding. Status updates go out as WhatsApp voice notes in Hindi.',api:'distribution: POST /api/v1/distributions\nnotify: WhatsApp voice note (hi-IN)'}},
+{id:'f_cart',j:'F2 Fruit vendor: first day',t:'ठेला',say:'नमस्ते रमेश जी! आप ठेले पर रोज़ क्या-क्या बेचते हैं? ठेले की एक फोटो लीजिए।',
+ body:()=>`<div class="cam">${cart()}<svg viewBox="0 0 100 100" preserveAspectRatio="none"><g stroke="#fff" stroke-width=".6" fill="none" opacity=".8"><path d="M8 20V8h12M80 8h12v12M92 80v12H80M20 92H8V80"/></g></svg><div class="tip">पूरा ठेला फ्रेम में आए</div></div><p class="note">भाषा, फ़ोन और "शुरू करें" पहले ही हो चुका है।</p>`,
+ foot:'next:f_detect:फोटो लें',
+ tech:{h:'One photo of the whole cart',tags:['New','Extend'],req:'DS-1',p:'A street vendor sells many loose items, not one packed product. One photo of the cart starts the catalogue. Onboarding (language, phone, Start) is the same one-minute J1.',api:'ingestion: POST /v1/intake/images (one photo)\nintelligence: product.extract, multi-item mode (new)'}},
+{id:'f_detect',j:'F2 Fruit vendor: first day',t:'फल',say:'फोटो में मुझे ये फल दिखे। कुछ छूट गया हो तो बोलिए।',
+ mic:{me:'अंगूर भी रखता हूँ'},
+ body:()=>{if(st.heard)st.fruits.angoor.on=1;return `<div class="card"><h4>ठेले पर मिले</h4>${Object.keys(FR).map(k=>frow(k,`<button class="ch ${st.fruits[k].on?'on':''}" data-fruit="${k}" style="min-height:40px;padding:4px 12px;font-size:15px;flex-direction:row">${st.fruits[k].on?'हाँ':'नहीं'}</button>`)).join('')}</div>`},
+ foot:'next:f_units',
+ tech:{h:'Many products from one photo',tags:['Extend'],req:'DS-1',p:'Today an image batch is always one product (ADR-0040). A vendor needs the opposite: one photo, many products. Each detected fruit becomes its own DigiCatalog product under the leaf grocery.fruits; anything missed is added by voice.',api:'ingestion: POST /v1/intake/products (one record per fruit)\ntaxonomy: grocery.fruits'}},
+{id:'f_units',j:'F2 Fruit vendor: first day',t:'कैसे बेचते हैं',say:'हर फल आप कैसे बेचते हैं? मैंने आम तरीका लगा दिया है, बदलना हो तो बताइए।',
+ body:()=>`<div class="card"><h4>बेचने की इकाई</h4>${Object.keys(FR).filter(k=>st.fruits[k].on).map(k=>frow(k,`<span class="chip">प्रति ${FR[k][2]}</span>`)).join('')}</div>`,
+ foot:'yn:f_shop',
+ tech:{h:'Unit of sale per item',tags:['Reuse','Extend'],req:'DS-2',p:'Loose produce sells per kg, per dozen or per piece. Defaults come from common practice per fruit. DigiCatalog unit normalisation (ADR-0041) handles kg; dozen and piece as sale units need checking against the uom list.',api:'ingestion: {uom:"kg"|"dozen"|"piece", net_weight:"1"}'}},
+{id:'f_shop',j:'F2 Fruit vendor: first day',t:'दुकान',say:'आपकी दुकान का नाम क्या रखें, और आप कहाँ तक सामान पहुँचा सकते हैं?',
+ mic:{me:'रमेश फ्रूट्स, सदर बाज़ार। दो किलोमीटर तक दे देंगे'},
+ after:()=>`<div class="card"><h4>मैंने यह सुना</h4><div class="kv"><span>दुकान / ब्रांड</span><b>रमेश फ्रूट्स</b><span>जगह</span><b>सदर बाज़ार (GPS से)</b><span>डिलीवरी</span><b>2 कि.मी. तक</b><span>FSSAI</span><b>पंजीकरण में मदद करेंगे</b></div></div>`,
+ foot:'yn:f_live',
+ tech:{h:'Shop name doubles as the brand',tags:['Reuse','Extend'],req:'DS-6, ID-6',p:'grocery.fruits requires brand_name and fssai_no today. The shop name becomes the vendor\'s own brand. Whether loose produce should need a brand and an FSSAI number at all is open question 2; the vendor still needs FSSAI basic registration to sell food.',api:'ingestion: POST /v1/intake/brand {name:"Ramesh Fruits"}\nseller app: serviceability radius 2 km'}},
+{id:'f_live',j:'F2 Fruit vendor: first day',t:'ऑनलाइन',say:'आपके फल ऑनलाइन हो गए। कल सुबह से मैं रोज़ पूछूँगी कि आज क्या लाए हैं और दाम क्या है।',
+ body:()=>`<ul class="tl">${['फल DigiCatalog में जमा','हर फल को पहचान नंबर मिला','सेलर ऐप पर दुकान खुली'].map(x=>`<li class="ok"><i></i>${x}</li>`).join('')}</ul><div class="card"><h4>रोज़ का काम</h4><p style="margin:0">सुबह: आज का माल और दाम बोलिए। दिन में: जो ख़त्म हो, बोल दीजिए। रात: बचा माल अपने आप हट जाएगा।</p></div>`,
+ foot:'next:f_morning:अगली सुबह देखें',
+ tech:{h:'Catalogue once, stock every day',tags:['Reuse','New'],req:'DS-3',p:'The fruits are catalogued once in DigiCatalog (PIN per fruit). Daily stock and price are not catalogue changes: they go to the seller app as inventory, keyed by the same product IDs.',api:'ingestion: op:"submit_for_review" x6\ndistribution: POST /api/v1/distributions'}},
+{id:'f_morning',j:'F2 Fruit vendor: every morning',t:'आज का माल',say:'सुप्रभात रमेश जी! आज मंडी से क्या लाए? माल और दाम बोलिए।',
+ mic:{me:'केले दस दर्जन पचास रुपये, सेब बीस किलो एक सौ साठ, पपीता आठ नग चालीस, मौसमी पंद्रह किलो सत्तर, अंगूर छह किलो एक सौ बीस। अनार आज नहीं है'},
+ after:()=>`<div class="card"><h4>आज, ${today.getDate()+1} दिसंबर</h4>${Object.keys(FR).filter(k=>st.fruits[k].on).map(k=>{const f=st.fruits[k];return frow(k,f.q?`<span style="white-space:nowrap">${f.q} ${FR[k][2]}</span><b style="white-space:nowrap;width:76px;text-align:right">${inr(f.p)}</b>`:`<span class="chip w">आज नहीं</span>`)}).join('')}</div>`,
+ foot:'yn:f_midday',
+ tech:{h:'Daily stock and price by voice',tags:['New'],req:'DS-3, DS-4',p:'One spoken sentence sets the day\'s quantity and price for every fruit. Anything not mentioned keeps yesterday\'s price and is asked about. The update goes to the seller app in seconds; DigiCatalog is not touched.',api:'inventory: PUT /stock {pin, qty, unit, price, valid_until: today 21:00}\nseller app: ONDC on_update / catalogue inventory'}},
+{id:'f_midday',j:'F2 Fruit vendor: every morning',t:'दिन में',say:'दोपहर हो गई। आज छह ऑर्डर आए, केले बस दो दर्जन बचे हैं। कुछ ख़त्म हो तो बोलिए।',
+ mic:{me:'केले ख़त्म हो गए'},
+ after:()=>{st.fruits.kela.q=0;return `<div class="card">${frow('kela','<span class="chip w">ख़त्म, ऑनलाइन से हटाया</span>')}</div>`},
+ foot:'next:f_evening',
+ tech:{h:'Sold out in one sentence',tags:['New'],req:'DS-4',p:'Orders from the seller app reduce the count automatically; the vendor can also mark an item sold out by voice when it sells off the cart. Sold-out items disappear from search at once, so there are no cancellations.',api:'inventory: PUT /stock {pin, qty:0}'}},
+{id:'f_evening',j:'F2 Fruit vendor: every morning',t:'शाम',say:'रात के नौ बजे दुकान बंद हो गई। तीन पपीते बचे हैं। कल भी बेचेंगे?',
+ body:()=>`<div class="choices one"><button class="ch ${st.left=='papita'?'on':''}" data-go="f_done">हाँ, कल भी बेचूँगा<small>पपीता 3 नग कल सुबह फिर दिखेगा</small></button><button class="ch" data-go="f_done">नहीं, हटा दो<small>कल सुबह नया माल बोलेंगे</small></button></div><div class="card"><h4>आज की बिक्री (नमूना)</h4><div class="kv"><span>ऑर्डर</span><b>9</b><span>कमाई</span><b>₹1,240</b></div></div>`,
+ tech:{h:'Perishables close every night',tags:['New'],req:'DS-5',p:'Daily stock expires at closing time, so nothing is sold that is no longer fresh. Leftovers roll over only when the vendor says so.',api:'inventory: nightly expiry job; carry-over on confirmation'}},
+{id:'f_done',j:'F2 Fruit vendor: every morning',t:'कल',say:'ठीक है रमेश जी। कल सुबह सात बजे मैं फिर पूछूँगी।',
+ body:()=>`<div class="card" style="text-align:center"><div style="height:140px">${cart()}</div><b>कल सुबह 7 बजे: "आज क्या लाए?"</b></div>`,
+ foot:'next:home:दूसरा फ़्लो चुनें',
+ tech:{h:'A habit, not an app session',tags:['New'],req:'CV-7, DS-3',p:'The morning prompt can arrive as a WhatsApp voice note; a voice reply updates the stock without opening the app.',api:'notify: scheduled WhatsApp voice prompt 07:00'}},
+{id:'c_add',j:'F3 Add a second product',t:'नया उत्पाद',say:'नमस्ते सुनीता जी! आज कौन सा नया उत्पाद जोड़ना है?',
+ mic:{me:'आम का अचार, चार सौ ग्राम की बरनी'},
+ after:()=>`<div class="card"><h4>मैंने पहले से याद रखा है</h4><div class="kv"><span>ब्रांड</span><b>${B().n}</b><span>बनाने वाली</span><b>सुनीता देवी, वडगाँव</b><span>FSSAI</span><b>21526012000123</b></div></div><p class="note">श्रेणी: अचार और चटनी · Grocery › Pickles &amp; Chutney</p>`,
+ foot:'yn:c_photo',
+ tech:{h:'Nothing asked twice',tags:['Reuse','New'],req:'CV-5, DS-7',p:'Brand, manufacturer address and FSSAI number come from the seller\'s first product. Only fields the new category needs and that are not already known are asked.',api:'backoffice: GET /api/v1/users/{id}/brands\nbackoffice: POST /api/v1/category-templates {sub_category:"Pickles & Chutney"}'}},
+{id:'c_photo',j:'F3 Add a second product',t:'फोटो',say:'बरनी की दो फोटो लीजिए, सामने से और ढक्कन खोलकर।',
+ body:()=>`<div class="shots" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="shot done">✓ सामने<br>साफ़ · रोशनी ठीक</div><div class="shot done">✓ खुली बरनी<br>साफ़ · रोशनी ठीक</div></div>`,
+ foot:'next:c_ing',
+ tech:{h:'Two photos, one product',tags:['Reuse'],req:'CT-3, CT-4',p:'Same capture coaching and extraction as the first product.',api:'ingestion: POST /v1/intake/images'}},
+{id:'c_ing',j:'F3 Add a second product',t:'सामग्री',say:'अचार में क्या-क्या डाला है?',
+ mic:{me:'कच्चा आम, सरसों का तेल, नमक, लाल मिर्च, हल्दी, मेथी, सौंफ'},
+ after:()=>`<div class="card"><h4>लिखा जाएगा</h4><div class="kv"><span>सामग्री</span><b>Raw mango, mustard oil, salt, red chilli, turmeric, fenugreek, fennel</b><span>परिरक्षक</span><b>कोई नहीं (तेल और नमक)</b><span>चलेगा</span><b>12 महीने</b></div></div>`,
+ foot:'yn:c_review',stars:4,
+ tech:{h:'Only the new questions',tags:['Reuse','New'],req:'CV-5',p:'Three questions in total for the second product: what it is, ingredients, price. Ingredients are translated to English for the listing and the label.',api:'ingestion: op:"save" {ingredients, preservatives}'}},
+{id:'c_review',j:'F3 Add a second product',t:'जाँच',say:'आम का अचार, चार सौ ग्राम, दाम एक सौ साठ रुपये। भेज दूँ?',
+ body:()=>`<div class="listing"><div class="tx"><b>${B().e} Mango Pickle, 400 g, Home-made in Satara</b>Raw mango in mustard oil with fenugreek and fennel, made in small batches by Sunita Devi.<br><b style="margin-top:6px">₹160</b></div></div><p class="note">इस उत्पाद में 3 सवाल पूछे गए, लगभग 3 मिनट।</p>`,
+ foot:'submit:d_alert',stars:5,
+ tech:{h:'Second product in about three minutes',tags:['Reuse'],req:'DS-7',p:'Submitted for review like the first product. The next flow shows what happens when the reviewer finds a problem.',api:'ingestion: POST /v1/intake/product {op:"submit_for_review"}'}},
+{id:'d_alert',j:'F4 Fix a rejected product',t:'एक बात ठीक करनी है',say:'सुनीता जी, आपके आम के अचार में एक बात ठीक करनी है। अभी ठीक करें?',
+ body:()=>`<div class="card" style="background:#fff6dc;border-color:#f6d98a"><b>WhatsApp पर आवाज़ संदेश भी भेजा गया</b><p style="margin:4px 0 0">उत्पाद अभी ऑनलाइन नहीं है। एक सवाल का जवाब चाहिए।</p></div>`,
+ foot:'next:d_fix:हाँ, बताइए',
+ tech:{h:'Review feedback reaches the seller as speech',tags:['Reuse','New'],req:'CT-8',p:'A reviewer comment or a quarantine reason triggers a voice note in the seller\'s language. No error codes or field names reach the seller.',api:'backoffice: GET /api/v1/review-comments?product_id=…\ningestion: GET /v1/quarantine/{id}'}},
+{id:'d_fix',j:'F4 Fix a rejected product',t:'सही वज़न',say:'फोटो में बरनी पर पाँच सौ ग्राम लिखा है, पर आपने चार सौ ग्राम बताया था। सही वज़न कौन सा है?',
+ body:()=>`<div class="card"><h4>जाँचने वाले ने लिखा</h4><p style="margin:0;font-family:system-ui,sans-serif;font-size:14px">"Jar label in photo shows 500 g; listing says 400 g."</p></div><div class="choices"><button class="ch" data-go="d_done">400 ग्राम<small>बरनी पुरानी है</small></button><button class="ch" data-go="d_done">500 ग्राम<small>फोटो सही है</small></button></div>`,
+ tech:{h:'The comment becomes one question',tags:['Reuse','New'],req:'CT-8, CT-4',p:'The mismatch was caught by the photo-to-claims check and the reviewer. The conversation manager turns it into a two-choice question; the answer is saved and the product is resubmitted.',api:'intelligence: product.verify (ADR-0057)\ningestion: op:"save" then op:"submit_for_review"\nbackoffice: PUT /api/v1/review-comments/{id}'}},
+{id:'d_done',j:'F4 Fix a rejected product',t:'ठीक हो गया',say:'ठीक कर दिया और फिर से भेज दिया। आपका अचार अब ऑनलाइन है।',
+ body:()=>`<ul class="tl">${['वज़न ठीक किया','फिर से जमा','जाँच पूरी','ऑनलाइन'].map(x=>`<li class="ok"><i></i>${x}</li>`).join('')}</ul>`,
+ foot:'next:home:दूसरा फ़्लो चुनें',
+ tech:{h:'Fixed without leaving the conversation',tags:['Reuse'],req:'CT-8, SL-2',p:'The corrected record replaces the quarantined one in the same run (ADR-0042, ADR-0062) and goes live.',api:'ingestion: GET /v1/jobs/{job_id}/status'}}
+];
+const idx=id=>S.findIndex(x=>x.id==id);
+let cur=0;
+const scr=document.getElementById('scr'),tech=document.getElementById('tech'),nav=document.getElementById('nav');
+const speak=t=>{if(!st.voice)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='hi-IN';u.rate=.95;const v=speechSynthesis.getVoices().find(v=>/^hi/.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}};
+function foot(sc){
+ const f=sc.foot||'';const [k,a,l]=f.split(':');
+ if(sc.mic&&!st.heard)return `<div style="flex:1">${st.listen?'<div class="wave">'+Array.from({length:14},(_,i)=>`<i style="height:${20+((i*37)%70)}%"></i>`).join('')+'</div>':''}<button class="mic ${st.listen?'live':''}" id="mic" aria-label="बोलिए">${svgI.mic}</button><div class="miclbl">${st.listen?'सुन रही हूँ…':'दबाकर बोलिए'}</div></div>`;
+ if(k=='yn')return `<button class="btn no" data-go="${S[cur].id}" data-redo="1">${svgI.x} बदलें</button><button class="btn yes" data-go="${a}">${svgI.ok} हाँ, सही है</button>`;
+ if(k=='agree')return `<button class="btn yes" data-go="${a}">${svgI.ok} हाँ, मंज़ूर है</button>`;
+ if(k=='submit')return `<button class="btn yes" data-go="${a}">${svgI.ok} हाँ, भेज दो</button>`;
+ if(k=='pay'){const tot=Math.round(PK[st.pack].u*st.qty)+60;return `<button class="btn yes" data-go="${a}">UPI से ${inr(tot)} दें</button>`}
+ if(k=='shutter')return st.shots<3?`<button class="mic" id="shut" aria-label="फोटो लें"><svg width="30" height="30" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="#fff"/></svg></button>`:`<button class="btn yes" data-go="extract">${svgI.ok} आगे</button>`;
+ if(k=='next')return `<button class="btn yes" data-go="${a}">${l||'आगे'}</button>`;
+ return '';
+}
+function render(){
+ const sc=S[cur];
+ const pct=Math.round(cur/(S.length-1)*100);
+ scr.innerHTML=`<div class="status"><span>9:41</span><span>4G ▮▮▯ 62%</span></div><div class="appbar"><div class="logo">${svgI.leaf}</div><div><b>किसान कैटलॉग</b><small>${sc.t}</small></div><div class="sp"><button class="icon-btn" id="vt" aria-pressed="${st.voice}" aria-label="आवाज़ चालू या बंद" title="आवाज़ चालू/बंद">${svgI.spk}</button></div></div><div class="prog"><i style="width:${pct}%"></i></div><div class="body" id="bd"><div class="bot"><div class="av">${svgI.av}</div><div class="bub">${sc.say}<br><button class="re" id="rp">${svgI.spk} फिर से सुनें</button></div></div>${sc.mic&&st.heard?`<div class="me">${sc.mic.me}${sc.mic.sub?`<small>${sc.mic.sub}</small>`:''}</div>`:''}${sc.body?sc.body():''}${sc.after&&st.heard?sc.after():''}${sc.stars?`<div class="meter">सूची ${sc.stars*20}% पूरी<div class="bar"><i style="width:${sc.stars*20}%"></i></div></div>`:''}</div><div class="foot">${foot(sc)}</div>`;
+ const t=sc.tech;
+ tech.innerHTML=`<div class="j">${sc.j} · step ${cur+1} of ${S.length}</div><h2>${t.h}</h2><div class="tags">${t.tags.map(x=>`<span class="tag t-${x}">${x}</span>`).join('')}<span class="tag t-req">${t.req}</span></div><p>${t.p}</p><div class="api">${t.api.replace(/</g,'&lt;')}</div>`;
+ let g='',last='';S.forEach((x,i)=>{if(x.j!=last){g+=`<h3>${x.j}</h3>`;last=x.j}g+=`<button data-jump="${i}" class="${i==cur?'cur':''}">${i+1}. ${x.tech.h}</button>`});nav.innerHTML=g;
+ const bd=document.getElementById('bd');if(bd&&st.heard)bd.scrollTop=bd.scrollHeight;
+}
+function go(id,redo){const i=idx(id);if(i<0)return;cur=i;st.heard=false;st.listen=false;if(id=='photo'&&!redo)st.shots=0;if(id=='f_morning')st.fruits.kela.q=10;render();speak(S[cur].say)}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.id=='vt'){st.voice=!st.voice;try{if(!st.voice)speechSynthesis.cancel()}catch(x){}render();return}
+ if(b.id=='rp'){const v=st.voice;st.voice=true;speak(S[cur].say);st.voice=v;return}
+ if(b.id=='mic'){if(st.listen)return;st.listen=true;render();setTimeout(()=>{st.listen=false;st.heard=true;render();if(S[cur].after)speak('मैंने यह सुना। देख लीजिए।')},1300);return}
+ if(b.id=='shut'){st.shots++;render();return}
+ if(b.dataset.jump){go(S[+b.dataset.jump].id);document.querySelector('.phone').scrollIntoView({block:'nearest',behavior:'smooth'});return}
+ if(b.dataset.set){const k=b.dataset.set;st[k]=['brand','pack','qty'].includes(k)?+b.dataset.v:b.dataset.v;render();return}
+ if(b.dataset.inc){const k=b.dataset.inc;st[k]=Math.max(k=='price'?10:5,st[k]+(+b.dataset.d));render();return}
+ if(b.dataset.fruit){const f=st.fruits[b.dataset.fruit];f.on=f.on?0:1;render();return}
+ if(b.dataset.go){go(b.dataset.go,b.dataset.redo);return}
+});
+try{speechSynthesis.getVoices()}catch(e){}
+render();
+}
+</script>
+</body></html>
