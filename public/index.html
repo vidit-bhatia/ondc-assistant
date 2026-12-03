@@ -296,7 +296,11 @@ body{display:grid;place-items:center;padding:24px}
 .more .choices{margin-top:6px}
 .cap{display:none}
 body.playing .cap{display:flex;position:fixed;left:0;right:0;top:0;z-index:50;gap:8px;align-items:center;padding:max(8px,env(safe-area-inset-top)) 10px 8px 14px;background:rgba(16,42,84,.95);color:#fff;font:500 14px/1.4 Poppins,sans-serif}
-.cap span{flex:1}
+.cap{flex-wrap:wrap}.cap span{flex:1 1 100%}body.playing #scr{padding-top:calc(92px + env(safe-area-inset-top,0px))}.cdn{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.15)}.cdn i{display:block;height:100%;width:0;background:var(--gold)}
+#cpz{min-width:104px;background:#fff;color:var(--ink);border-color:#fff}body.paused #cpz{background:var(--gold);border-color:var(--gold);color:var(--ink)}#cst{margin-left:auto}
+.tapme{outline:3px solid var(--gold)!important;outline-offset:2px;transform:scale(.97);transition:transform .15s}
+.screen.fade .body{animation:fadein .25s ease}@keyframes fadein{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.screen.fade .body{animation:none}}
 .cap button{flex:none;border:1px solid rgba(255,255,255,.5);background:none;color:inherit;border-radius:8px;padding:6px 10px;font:600 13px Poppins,sans-serif;cursor:pointer}
 .pitch{display:none}
 .rv h4{margin:0 0 8px;font-size:17px;color:var(--ink);font-family:Poppins,sans-serif}
@@ -336,8 +340,8 @@ body.playing .cap{display:flex;position:fixed;left:0;right:0;top:0;z-index:50;ga
 .stage{flex:none}
 .cap,body.playing .cap{display:flex;visibility:hidden;position:static;width:392px;min-height:64px;margin-top:12px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:8px 8px 8px 14px}
 body.playing .cap{visibility:visible}
-.cap button{border-color:var(--line);color:var(--blue)}
-.screen,.screen[id]{height:min(800px,calc(100dvh - 124px))}
+.cap button{border-color:var(--line);color:var(--blue)}body.playing #scr{padding-top:0}.cap{position:relative;overflow:hidden;min-height:96px;align-content:center}.cdn{background:var(--line)}#cpz{background:var(--blue);color:#fff;border-color:var(--blue)}
+.screen,.screen[id]{height:min(780px,calc(100dvh - 160px))}
 }
 </style>
 </head><body>
@@ -352,13 +356,13 @@ body.playing .cap{visibility:visible}
 <h1>A farmer who can't fill forms lists her turmeric on ONDC in minutes, by speaking Hindi.</h1>
 <div class="ba"><div><b>Today</b>Long English forms, a photographer and an agent.</div><div><b>With this</b>She speaks Hindi and gets a photo, a listing and a printed label.</div></div>
 <div class="stk"><span>Bhashini<small>voice</small></span>→<span>DigiCatalog<small>catalogue</small></span>→<span>ONDC<small>every buyer app</small></span>→<span>UPI<small>payment</small></span></div>
-<button class="watch" data-play="1">▶ Watch Sunita's story (2 min)</button>
+<button class="watch" data-play="1">▶ Watch Sunita's story (4 min)</button>
 <div class="qrb" id="qrb" hidden><div id="qr"></div><p>Scan to try it on your phone</p></div>
 <p class="fine">Prototype. Names, numbers and prices are sample data. <a href="/walkthrough">Engineering walkthrough</a></p>
 </section>
 <div class="stage">
 <div class="phone"><div class="screen" id="scr"></div></div>
-<div class="cap" id="cap" aria-live="polite"><span id="capt"></span><button id="cpz">Pause</button><button id="cst">Stop</button></div>
+<div class="cap" id="cap"><span id="capt" aria-live="polite"></span><button id="cpv" aria-label="Previous step">⏮ Back</button><button id="cpz">❚❚ Pause</button><button id="cnx" aria-label="Next step">Next ⏭</button><button id="cst">Stop</button><div class="cdn"><i id="cdb"></i></div></div>
 </div>
 <aside>
 <div class="panel" id="tech"></div>
@@ -403,7 +407,7 @@ const inr=n=>'₹'+n.toLocaleString('en-IN',{maximumFractionDigits:2});
 
 const S=[
 {id:'home',j:'Choose a flow',t:'फ़्लो चुनें',say:'किसका काम देखना है? एक चुनिए।',
- body:()=>`<div class="intro"><div class="hl">A farmer who can't fill forms lists her turmeric on ONDC in minutes, by speaking Hindi.</div>Prototype. Tap the mic to simulate speaking; the sample answer appears. Turn on sound to hear the assistant in Hindi.</div><button class="hero" data-go="lang"><span class="ic">${fic('haldi',40)}</span><span><b>सुनीता, हल्दी पाउडर</b><small>Sunita, turmeric powder · पहली बार: सूची, लेबल और छपाई</small></span></button><button class="watch" data-play="1">▶ Watch Sunita's story (2 min)</button><details class="more"><summary>See more journeys</summary><div class="choices one">${[['f_cart','रमेश, फल का ठेला','रोज़ का ताज़ा माल और दाम ऑनलाइन','store'],['c_add','सुनीता, दूसरा उत्पाद','आम का अचार, सिर्फ़ नए सवाल','pkgplus'],['d_fix','सुनीता, उत्पाद में सुधार','जाँच में निकली गलती, आवाज़ से ठीक','pkgcheck']].map(([g,a,b,k])=>`<button class="ch" data-go="${g=='d_fix'?'d_alert':g}" style="flex-direction:row;align-items:center;gap:12px">${fic(k,40)}<span>${a}<small style="display:block">${b}</small></span></button>`).join('')}</div></details><p class="note">Names, numbers and prices are sample data.</p>`,
+ body:()=>`<div class="intro"><div class="hl">A farmer who can't fill forms lists her turmeric on ONDC in minutes, by speaking Hindi.</div>Prototype. Tap the mic to simulate speaking; the sample answer appears. Turn on sound to hear the assistant in Hindi.</div><button class="hero" data-go="lang"><span class="ic">${fic('haldi',40)}</span><span><b>सुनीता, हल्दी पाउडर</b><small>Sunita, turmeric powder · पहली बार: सूची, लेबल और छपाई</small></span></button><button class="watch" data-play="1">▶ Watch Sunita's story (4 min)</button><details class="more"><summary>See more journeys</summary><div class="choices one">${[['f_cart','रमेश, फल का ठेला','रोज़ का ताज़ा माल और दाम ऑनलाइन','store'],['c_add','सुनीता, दूसरा उत्पाद','आम का अचार, सिर्फ़ नए सवाल','pkgplus'],['d_fix','सुनीता, उत्पाद में सुधार','जाँच में निकली गलती, आवाज़ से ठीक','pkgcheck']].map(([g,a,b,k])=>`<button class="ch" data-go="${g=='d_fix'?'d_alert':g}" style="flex-direction:row;align-items:center;gap:12px">${fic(k,40)}<span>${a}<small style="display:block">${b}</small></span></button>`).join('')}</div></details><p class="note">Names, numbers and prices are sample data.</p>`,
  tech:{h:'Four flows, one assistant',tags:['New'],req:'J1 to J4, J6 to J8',p:'Pick a seller to follow. F1 is a first-time farmer with a packaged product. F2 is a fruit vendor whose stock and prices change every day. F3 is a returning seller adding a product. F4 is a product the reviewer sent back.',api:'—'}},
 {id:'lang',j:'F1 Sunita: J1 Onboarding',t:'भाषा चुनें',say:'नमस्ते! अपनी भाषा चुनिए।',
  body:()=>`<div class="choices">${['हिन्दी','मराठी','తెలుగు','தமிழ்','বাংলা','English'].map((l,i)=>`<button class="ch ${i==0?'on':''}" data-go="otp">${l}<small>${['Hindi','Marathi','Telugu','Tamil','Bengali','English'][i]}</small></button>`).join('')}</div><p class="note">फ़ोन की भाषा से हिन्दी पहले से चुनी गई है।</p>`,
@@ -593,7 +597,7 @@ const speak=t=>{if(!st.voice)return;try{speechSynthesis.cancel();if(!HV)pickHV()
 let AU=null;const CL={};
 const hush=()=>{if(AU){AU.pause();AU=null}try{speechSynthesis.cancel()}catch(e){}};
 const say=(id,t)=>{hush();if(!st.voice)return;const a=new Audio(CL[id]||'audio/'+id+'.mp3');AU=a;const fb=()=>{if(AU===a){AU=null;speak(t)}};a.onerror=fb;const p=a.play();if(p)p.catch(fb)};
-const busy=()=>{if(AU&&!AU.paused&&!AU.ended)return true;try{return speechSynthesis.speaking}catch(e){return false}};
+const busy=()=>{if(AU&&!AU.ended&&!AU.error&&(!AU.paused||AU.currentTime==0||(PL&&PL.paused)))return true;try{return speechSynthesis.speaking}catch(e){return false}};
 function foot(sc){
  const f=sc.foot||'';const [k,a,l]=f.split(':');
  if(sc.mic&&!st.heard)return `<div style="flex:1">${st.listen?'<div class="wave">'+Array.from({length:14},(_,i)=>`<i style="height:${20+((i*37)%70)}%"></i>`).join('')+'</div>':''}<button class="mic ${st.listen?'live':''}" id="mic" aria-label="बोलिए">${svgI.mic}</button><div class="miclbl">${st.listen?'सुन रही हूँ…':'दबाकर बोलिए'}</div></div>`;
@@ -638,34 +642,48 @@ label:'A compliant label is built from the catalogue record.',
 print:'A nearby press prints it. She pays by UPI.',
 reveal:'What just happened: her words became a catalogue entry any ONDC buyer app can show.',
 done:'Her turmeric is live on ONDC, and her packets are being printed.'};
-const ORDER=Object.keys(CAP),LONG={extract:3500,review:3000,status:2500,label:4500,reveal:3000,done:3500};
+const ORDER=Object.keys(CAP);
 let PL=null;
 const capt=document.getElementById('capt'),cpz=document.getElementById('cpz');
-const wait=ms=>new Promise(r=>{let left=ms;const t=()=>{if(!PL)return r(false);if(!PL.paused)left-=100;if(left<=0)return r(true);setTimeout(t,100)};setTimeout(t,100)});
-const settle=async min=>{if(!await wait(min))return false;for(let n=0;busy()&&n<150;n++)if(!await wait(100))return false;return wait(500)};
-const tap=q=>{const b=scr.querySelector(q);if(b)b.click()};
-function stopPlay(){PL=null;document.body.classList.remove('playing')}
+const cdb=document.getElementById('cdb'),KEY={extract:1,review:1,label:1,reveal:1};
+const wait=ms=>new Promise(r=>{let left=ms;const t=()=>{if(!PL||PL.jump)return r(false);if(!PL.paused)left-=100;if(left<=0)return r(true);setTimeout(t,100)};setTimeout(t,100)});
+const settle=async min=>{if(!await wait(min))return false;for(let n=0;busy()&&n<200;n++)if(!await wait(100))return false;return true};
+const countdown=ms=>new Promise(r=>{let left=ms;const t=()=>{if(!PL||PL.jump)return r(false);if(!PL.paused)left-=100;cdb.style.width=Math.min(100,100-left/ms*100)+'%';if(left<=0)return r(true);setTimeout(t,100)};t()});
+const press=async q=>{const b=scr.querySelector(q);if(!b)return true;b.classList.add('tapme');if(!await wait(600))return false;b.click();return true};
+function stopPlay(){PL=null;document.body.classList.remove('playing','paused');cdb.style.width=0}
+function togglePause(){if(!PL)return;PL.paused=!PL.paused;cpz.textContent=PL.paused?'▶ Resume':'❚❚ Pause';document.body.classList.toggle('paused',PL.paused);try{PL.paused?speechSynthesis.pause():speechSynthesis.resume()}catch(x){}if(AU)PL.paused?AU.pause():AU.play().catch(()=>{})}
+async function runStep(id){
+ if(S[cur].id!=id)go(id);
+ if(PL.paused&&AU)AU.pause();
+ capt.textContent=CAP[id];cdb.style.width=0;
+ if(S[cur].mic){if(!await settle(800))return;if(!await press('#mic'))return;if(!await wait(2800))return}
+ if(id=='photo')for(let k=0;k<3;k++){if(!await wait(1000))return;if(!await press('#shut'))return}
+ if(id=='reveal')for(const k of [0,1]){if(!await settle(3000))return;const el=scr.querySelectorAll('.rvt')[k];if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}
+ if(!await settle(300))return;
+ const words=(document.getElementById('bd')||scr).innerText.length;
+ if(!await countdown((KEY[id]?4000:2500)+Math.min(3000,words*3)))return;
+ if(id!='done'&&!await press('.foot .btn.yes'))return;
+ return true;
+}
 async function play(){
- stopPlay();const me=PL={paused:false};cpz.textContent='Pause';document.body.classList.add('playing');
- for(const id of ORDER){
+ stopPlay();const me=PL={paused:false,jump:0,i:0};cpz.textContent='❚❚ Pause';document.body.classList.add('playing');
+ while(PL===me&&me.i<ORDER.length){
+  const ok=await runStep(ORDER[me.i]);
   if(PL!==me)return;
-  if(S[cur].id!=id)go(id);
-  capt.textContent=CAP[id];
-  if(S[cur].mic){if(!await settle(600))return;tap('#mic');if(!await wait(1500))return}
-  if(id=='photo')for(let k=0;k<3;k++){if(!await wait(600))return;tap('#shut')}
-  if(id=='reveal')for(const k of [0,1]){if(!await settle(2500))return;const el=scr.querySelectorAll('.rvt')[k];if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}
-  if(!await settle(LONG[id]||1200))return;
-  if(id!='done')tap('.foot .btn.yes');
+  if(me.jump){const j=me.jump;me.jump=0;hush();me.i=Math.max(0,Math.min(ORDER.length-1,me.i+j));if(S[cur].id!=ORDER[me.i])go(ORDER[me.i]);continue}
+  if(ok)me.i++;
  }
  if(PL===me)stopPlay();
 }
-const HIST=[];function go(id,redo,bk){const i=idx(id);if(i<0)return;if(!bk&&i!==cur)HIST.push(cur);if(id=='home')HIST.length=0;cur=i;st.heard=false;st.listen=false;if(id=='photo'&&!redo)st.shots=0;if(id=='f_morning')st.fruits.kela.q=10;render();say(S[cur].id,S[cur].say)}
+const HIST=[];function go(id,redo,bk){const i=idx(id);if(i<0)return;if(!bk&&i!==cur)HIST.push(cur);if(id=='home')HIST.length=0;cur=i;st.heard=false;st.listen=false;if(id=='photo'&&!redo)st.shots=0;if(id=='f_morning')st.fruits.kela.q=10;render();scr.classList.remove('fade');void scr.offsetWidth;scr.classList.add('fade');say(S[cur].id,S[cur].say)}
 document.addEventListener('click',e=>{
- const b=e.target.closest('button');if(!b)return;
+ const b=e.target.closest('button');
+ if(PL&&e.isTrusted&&scr.contains(e.target)&&!(b&&b.id=='vt')){if(!PL.paused)togglePause();return}
+ if(!b)return;
  if(b.dataset.play){play();return}
- if(b.id=='cpz'){if(PL){PL.paused=!PL.paused;b.textContent=PL.paused?'Resume':'Pause';try{PL.paused?speechSynthesis.pause():speechSynthesis.resume()}catch(x){}if(AU)PL.paused?AU.pause():AU.play().catch(()=>{})}return}
+ if(b.id=='cpz'){togglePause();return}
+ if(b.id=='cpv'||b.id=='cnx'){if(PL)PL.jump=b.id=='cnx'?1:-1;return}
  if(b.id=='cst'){stopPlay();hush();return}
- if(PL&&e.isTrusted&&scr.contains(b)&&b.id!='vt')stopPlay();
  if(b.id=='vt'){st.voice=!st.voice;if(!st.voice)hush();render();return}
  if(b.id=='rp'){const v=st.voice;st.voice=true;say(S[cur].id,S[cur].say);st.voice=v;return}
  if(b.id=='mic'){if(st.listen)return;st.listen=true;render();setTimeout(()=>{st.listen=false;st.heard=true;render();if(S[cur].after)say('heard','मैंने यह सुना। देख लीजिए।')},1300);return}
@@ -706,6 +724,7 @@ const qrSvg=t=>{const M=QRM(t);if(!M)return '';const n=M.length;let d='';M.forEa
 
 if(/^https?:/.test(location.protocol)){const q=qrSvg(location.origin+location.pathname);if(q){document.getElementById('qr').innerHTML=q;document.getElementById('qrb').hidden=false}}
 if(/^https?:/.test(location.protocol))setTimeout(()=>S.map(x=>x.id).concat('heard').forEach(id=>fetch('audio/'+id+'.mp3').then(r=>r.ok?r.blob():null).then(b=>{if(b)CL[id]=URL.createObjectURL(b)}).catch(()=>{})),1500);
+addEventListener('keydown',e=>{if(PL&&e.code=='Space'){e.preventDefault();if(!e.repeat)togglePause()}});addEventListener('keyup',e=>{if(PL&&e.code=='Space')e.preventDefault()});
 try{speechSynthesis.getVoices()}catch(e){}
 render();
 }
